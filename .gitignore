@@ -1,0 +1,5 @@
+# Fleet plans, decisions and berths stay local: this repo is public.
+/.fleet/
+/.fleet-plan/
+/.fleet-decisions/
+.DS_Store
