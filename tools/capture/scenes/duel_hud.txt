@@ -1,5 +1,6 @@
 # Duel HUD with a Combo and the Block meter.
 duel
+wait 50
 down D
 wait 85
 up D

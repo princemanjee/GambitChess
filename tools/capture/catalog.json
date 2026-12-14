@@ -12,12 +12,7 @@
  "board_transition": {
   "category": "board",
   "title": "Into the Duel",
-  "caption": "A capture attempt: the camera drops from the board into the arena."
- },
- "duel_pawn_capture": {
-  "category": "duel",
-  "title": "A capture Duel",
-  "caption": "The Attacker and the Defender fight it out in a side-on round."
+  "caption": "A capture attempt: the camera dives from the board into the fight."
  },
  "duel_combo": {
   "category": "duel",

@@ -1,8 +1,6 @@
-# The board a few moves in, and the Duel that starts on a capture attempt.
-wait 120
+# Moves played from the command line: the board a few moves in, then the camera diving into the capture's arena.
+wait 90
 shot board_midgame
-wait 200
+wait 40
 shot board_transition
-duel
-shot duel_pawn_capture
 quit

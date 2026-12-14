@@ -1,5 +1,6 @@
 # One White fighter in a Duel against a Black Pawn (Player 1 on the left, WASD + F G H J). @P@ is the piece name.
 duel
+wait 50
 shot @P@_duel
 # Magic from range: Down, Down-Forward, Forward, then Strong (the large version).
 clip @P@_magic_clip 110

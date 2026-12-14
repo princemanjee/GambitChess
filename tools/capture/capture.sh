@@ -39,7 +39,11 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 RAW="$WORK/raw"; mkdir -p "$RAW"
 
-wanted() { [ -z "$ONLY" ] || case ",$ONLY," in *",$1,"*) return 0 ;; esac; return 1; }
+wanted() {
+	[ -z "$ONLY" ] && return 0
+	case ",$ONLY," in *",$1,"*) return 0 ;; esac
+	return 1
+}
 
 # run_scene <scene id> <script template> <piece or ""> <game options...>
 run_scene() {
@@ -49,7 +53,7 @@ run_scene() {
 	{ printf 'size %s\n' "$RES"; sed "s/@P@/${piece:-x}/g" "$HERE/scenes/$tpl.txt"; } > "$script"
 	out="$RAW/$id"; mkdir -p "$out"
 	echo "== $id"
-	( cd "$WORK" && HOME="$WORK/home-$id" APPDATA="$WORK/home-$id" timeout 240 "$EXE" -- "$@" \
+	( cd "$WORK" && HOME="$WORK/home-$id" APPDATA="$WORK/home-$id" timeout 600 "$EXE" --fixed-fps 60 -- "$@" \
 		"--playtest=$script" "--playtest-out=$out" ) > "$WORK/$id.log" 2>&1 || true
 	if grep -aE "SCRIPT ERROR|SHADER ERROR|playtest: " "$WORK/$id.log" >&2; then
 		echo "FAIL ($id): the build logged an error" >&2; exit 1
