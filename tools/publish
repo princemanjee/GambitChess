@@ -1,0 +1,22 @@
+#!/bin/sh
+# Push the built site (the local gh-pages branch) to GitHub, where GitHub Pages serves it. No GitHub Actions.
+#
+#   tools/build_site && tools/publish
+#
+# Checks first: gh-pages exists, holds .nojekyll and index.html, was built from the current commit,
+# and every link in _site/ resolves (external links too).
+set -e
+cd "$(dirname "$0")/.."
+git rev-parse --verify -q refs/heads/gh-pages >/dev/null || { echo "publish: no gh-pages branch; run tools/build_site first"; exit 1; }
+for f in .nojekyll index.html guide/index.html; do
+  git cat-file -e "gh-pages:$f" 2>/dev/null || { echo "publish: gh-pages has no $f"; exit 1; }
+done
+head=$(git rev-parse --short HEAD)
+msg=$(git log -1 --format=%s gh-pages)
+case "$msg" in
+  "Build site from $head") ;;
+  *) echo "publish: gh-pages was not built from the current commit ($head): '$msg'. Commit, then run tools/build_site."; exit 1 ;;
+esac
+tools/check_links --external
+git push origin gh-pages
+echo "published: GitHub Pages serves the gh-pages branch at https://princemanjee.github.io/GambitChess/"

@@ -1,8 +1,10 @@
 #!/bin/sh
-# The project's check: the capture tool parses, and the media manifest matches the files on disk.
+# The project's check: the tools parse, the media manifest matches the files on disk,
+# the site builds (every move in guide/moves.md is on the fighters page) and every internal link resolves.
 set -e
 cd "$(dirname "$0")/.."
 sh -n tools/capture/capture.sh
+sh -n tools/publish
 python3 -I -m py_compile tools/capture/encode.py
 rm -rf tools/capture/__pycache__
 python3 -I - <<'PY'
@@ -19,5 +21,7 @@ if os.path.exists(p):
             assert os.path.exists(os.path.join("site/media", i[k])), f"missing {i[k]}"
         assert i["id"] in cat, f"{i['id']} is not in the catalog"
     print(f"manifest ok: {m['count']} items")
-print("check ok")
 PY
+python3 -I tools/build_site --no-commit
+python3 -I tools/check_links
+echo "check ok"
