@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{base_tag}}
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#16123a">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{og_image}}">
+<meta property="og:url" content="{{canonical}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{root}}assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}assets/site.css">
+<script>document.documentElement.classList.add("js");try{var s=localStorage.getItem("gf-scheme");if(s)document.documentElement.dataset.scheme=s}catch(e){}</script>
+<script src="{{root}}assets/site.js" defer></script>
+</head>
+<body class="{{body_class}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="{{root}}"><img src="{{root}}assets/icon.svg" width="32" height="32" alt=""><span>Gambit Fighters</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><span class="bars" aria-hidden="true"></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <ul>
+        <li><a href="{{root}}"{{nav_home}}>Home</a></li>
+        <li><a href="{{root}}#fighters">Fighters</a></li>
+        <li><a href="{{root}}#gallery">Screenshots</a></li>
+        <li><a href="{{root}}guide/"{{nav_guide}}>Player guide</a></li>
+        <li><a class="btn btn-small" href="{{play}}">Play free</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="frame">
+{{side}}
+<main id="main" tabindex="-1">
+{{content}}
+</main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <p class="brand-foot"><img src="{{root}}assets/icon.svg" width="28" height="28" alt=""> Gambit Fighters <span class="ver">version {{version}}</span></p>
+      <p>Chess where every capture attempt is a Duel.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="{{play}}">Play in your browser</a></li>
+      <li><a href="{{download}}">Download for Windows and macOS</a></li>
+      <li><a href="{{root}}guide/">Player guide</a></li>
+      <li><a href="{{root}}guide/fighters/">Move lists</a></li>
+      <li><a href="{{root}}guide/faq/">FAQ</a></li>
+    </ul>
+  </div>
+  <p class="fine">Screenshots and clips are captured from the release build. Keys shown are the defaults; you can remap them all in Settings.</p>
+</footer>
+<dialog class="lightbox" aria-label="Screenshot">
+  <form method="dialog"><button class="lightbox-close" aria-label="Close">×</button></form>
+  <img alt="">
+  <p class="lightbox-caption"></p>
+</dialog>
+</body>
+</html>

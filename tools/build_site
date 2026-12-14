@@ -1,0 +1,710 @@
+#!/usr/bin/env python3
+"""Build the promo site and player guide into _site/, then commit it to the gh-pages branch.
+
+    tools/build_site              build _site/ and commit it to the local gh-pages branch
+    tools/build_site --no-commit  build _site/ only (what tools/check.sh does)
+
+Sources:
+    src/layout.html          the page shell
+    src/pages/**.html        promo pages (HTML with {{directives}})
+    src/pages/**.md          player guide pages (Markdown with {{directives}})
+    src/assets/              CSS, JS, icons, copied as they are
+    guide/moves.md           controls, basics and board controls (included section by section)
+    data/moves.json          every fighter's full move list (rendered with key combinations)
+    site/media/              screenshots and clips, with manifest.json
+
+Standard library only. Publishing is tools/publish; there are no GitHub Actions.
+"""
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "_site")
+SRC = os.path.join(ROOT, "src")
+
+# Where the published site lives. Used only for absolute URLs (social cards, the 404 page).
+SITE_URL = "https://princemanjee.github.io/GambitChess/"
+SITE_BASE = "/GambitChess/"
+PLAY_URL = "https://gambit.port0.org"
+DOWNLOAD_URL = "https://gambit.port0.org/download/"
+
+
+def die(msg):
+    sys.exit(f"build_site: {msg}")
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def slug(s):
+    s = re.sub(r"<[^>]+>", "", s)
+    s = re.sub(r"[^\w\s-]", "", s.lower()).strip()
+    return re.sub(r"[\s_]+", "-", s)
+
+
+# ---------------------------------------------------------------- data
+
+def load_json(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        return json.load(f)
+
+
+MOVES = load_json("data/moves.json")
+MEDIA = load_json("site/media/manifest.json")
+MEDIA_BY_ID = {i["id"]: i for i in MEDIA["items"]}
+with open(os.path.join(ROOT, "guide/moves.md"), encoding="utf-8") as f:
+    MOVES_MD = f.read()
+
+
+def moves_md_section(title):
+    """The body of one '## title' or '### title' section of guide/moves.md."""
+    m = re.search(r"^(#{2,3}) " + re.escape(title) + r"\s*$", MOVES_MD, re.M)
+    if not m:
+        die(f"guide/moves.md has no section '{title}'")
+    level = len(m.group(1))
+    rest = MOVES_MD[m.end():]
+    end = re.search(r"^#{2,%d} " % level, rest, re.M)
+    return rest[: end.start()] if end else rest
+
+
+# ---------------------------------------------------------------- key combinations
+
+# Each scheme turns an abstract input into the keys a player presses.
+SCHEMES = [
+    ("p1", "Player 1 keys"),
+    ("p2", "Player 2 keys"),
+    ("pad", "Gamepad"),
+]
+_c = MOVES["controls"]
+KEYMAP = {
+    "p1": {"↑": [_c["p1"]["up"]], "↓": [_c["p1"]["down"]], "→": [_c["p1"]["right"]], "←": [_c["p1"]["left"]],
+           "↘": [_c["p1"]["down"], _c["p1"]["right"]]},
+    "p2": {"↑": ["↑"], "↓": ["↓"], "→": ["→"], "←": ["←"], "↘": ["↓", "→"]},
+    "pad": {"↑": ["↑"], "↓": ["↓"], "→": ["→"], "←": ["←"], "↘": ["↘"]},
+}
+for s in KEYMAP:
+    for b in ("light", "strong", "power", "block"):
+        KEYMAP[s][b.capitalize()] = [_c[s][b]]
+
+
+def tokenize(inp):
+    """'↓  ↘  →  then Power + Light' -> [['↓'], ['↘'], ['→'], ['Power', 'Light']] (steps of held-together inputs)."""
+    s = inp.replace("Jump (↑), then", "↑ then")
+    steps, cur = [], []
+    for tok in re.findall(r"↓|↘|→|←|↑|\+|then|Light|Strong|Power|Block|\S+", s):
+        if tok in "↓↘→←↑" and len(tok) == 1:
+            if cur:
+                steps.append(cur)
+            cur = [tok]
+            steps.append(cur)
+            cur = []
+        elif tok == "then":
+            continue
+        elif tok == "+":
+            continue
+        elif tok in ("Light", "Strong", "Power", "Block"):
+            cur.append(tok)
+        else:
+            die(f"unknown token '{tok}' in input '{inp}'")
+    if cur:
+        steps.append(cur)
+    return steps
+
+
+def kbd(label, cls=""):
+    c = f' class="{cls}"' if cls else ""
+    return f"<kbd{c}>{esc(label)}</kbd>"
+
+
+def combo_html(inp):
+    """Key caps for every scheme; CSS shows the one the reader picked."""
+    steps = tokenize(inp)
+    out = []
+    for scheme, _ in SCHEMES:
+        parts = []
+        for step in steps:
+            keys = []
+            for t in step:
+                keys.extend(KEYMAP[scheme][t])
+            caps = '<span class="plus" aria-hidden="true">+</span>'.join(kbd(k) for k in keys)
+            label = " + ".join(keys)
+            parts.append(f'<span class="step" aria-label="{esc(label)}">{caps}</span>' if len(keys) > 1 else caps)
+        out.append(f'<span class="combo k-{scheme}">' + '<span class="then" aria-hidden="true">›</span>'.join(parts) + "</span>")
+    words = esc(inp.replace("  ", " "))
+    out.append(f'<span class="combo-words">{words}</span>')
+    return "".join(out)
+
+
+def scheme_switch():
+    btns = "".join(
+        f'<button type="button" data-scheme="{s}" aria-pressed="{"true" if i == 0 else "false"}">{esc(n)}</button>'
+        for i, (s, n) in enumerate(SCHEMES))
+    return (f'<div class="scheme" role="group" aria-label="Show keys for">'
+            f'<span class="scheme-label">Show keys for</span>{btns}</div>')
+
+
+GROUPS = [
+    ("normal", "Attacks"),
+    ("powered", "Powered attacks"),
+    ("magic", "Magic"),
+    ("power_move", "Power Move"),
+]
+
+PIECE_GLYPH = {"pawn": "♟", "knight": "♞", "bishop": "♝", "rook": "♜", "queen": "♛", "king": "♚"}
+
+
+def fighter_html(p):
+    pid = p["id"]
+    rows = {g: [m for m in p["moves"] if m["group"] == g] for g, _ in GROUPS}
+    traits = [p["class"].capitalize()]
+    if p["armour_pct_less_damage"]:
+        traits.append(f'Takes {p["armour_pct_less_damage"]}% less damage')
+    if p["duel_form"] == "monster":
+        traits.append("Golem form in Duels")
+    duel = MEDIA_BY_ID.get(f"{pid}_duel")
+    h = [f'<section class="fighter" id="{pid}" aria-labelledby="{pid}-name">']
+    h.append('<header class="fighter-head">')
+    if duel:
+        h.append(picture(duel, sizes="(min-width: 900px) 420px, 100vw", cls="fighter-portrait"))
+    h.append(f'<div><p class="eyebrow"><span aria-hidden="true">{PIECE_GLYPH[pid]}</span> {esc(p["title"])}</p>'
+             f'<h2 id="{pid}-name">{esc(p["name"])}</h2><p>{esc(p["summary"])}</p>'
+             f'<ul class="traits">' + "".join(f"<li>{esc(t)}</li>" for t in traits) + "</ul>"
+             f'<p class="jump"><a href="#{pid}-attacks">Attacks</a> · <a href="#{pid}-magic">Magic</a> · '
+             f'<a href="#{pid}-power-move">Power Move</a></p></div>')
+    h.append("</header>")
+
+    # Light/Strong and their air/powered forms: one row per attack type, three named variants.
+    for group, title in GROUPS[:2]:
+        types = []
+        for m in rows[group]:
+            if m["type"] not in [t for t, _ in types]:
+                types.append((m["type"], m))
+        anchor = f"{pid}-attacks" if group == "normal" else f"{pid}-powered"
+        h.append(f'<h3 id="{anchor}">{title}</h3>')
+        if group == "powered":
+            h.append("<p class=\"note\">Hold Power while you press the attack. Each costs 1 Power bar.</p>")
+        h.append('<div class="table-wrap"><table class="moves"><thead><tr><th scope="col">Attack</th>'
+                 '<th scope="col">Keys</th><th scope="col">1st → 2nd → 3rd landed hit</th></tr></thead><tbody>')
+        for t, first in types:
+            names = [m["name"] for m in sorted((m for m in rows[group] if m["type"] == t), key=lambda m: m["variant"])]
+            label = ("Powered " + t) if group == "powered" else t
+            h.append(f'<tr><th scope="row">{esc(label)}</th><td>{combo_html(first["input"])}</td>'
+                     f'<td class="variants">' + '<span aria-hidden="true"> → </span>'.join(
+                         f"<span>{esc(n)}</span>" for n in names) + "</td></tr>")
+        h.append("</tbody></table></div>")
+
+    for group, title in GROUPS[2:]:
+        anchor = f"{pid}-magic" if group == "magic" else f"{pid}-power-move"
+        h.append(f'<h3 id="{anchor}">{title}</h3>')
+        h.append('<div class="table-wrap"><table class="moves special"><thead><tr><th scope="col">Move</th>'
+                 '<th scope="col">Keys</th><th scope="col">Cost</th><th scope="col">What it does</th></tr></thead><tbody>')
+        for m in rows[group]:
+            h.append(f'<tr><th scope="row">{esc(m["name"])}</th><td>{combo_html(m["input"])}</td>'
+                     f'<td class="cost">{esc(m["cost"])}</td><td>{esc(m["what"])}</td></tr>')
+        h.append("</tbody></table></div>")
+
+    clips = [MEDIA_BY_ID[c] for c in (f"{pid}_magic_clip", f"{pid}_strong_clip") if c in MEDIA_BY_ID]
+    shots = [MEDIA_BY_ID[c] for c in (f"{pid}_light", f"{pid}_strong", f"{pid}_power", f"{pid}_air", f"{pid}_magic")
+             if c in MEDIA_BY_ID]
+    if clips or shots:
+        h.append(f'<h3 id="{pid}-media">See it</h3><div class="gallery small">')
+        h.extend(clip(c) for c in clips)
+        h.extend(figure(s) for s in shots)
+        h.append("</div>")
+    h.append('<p class="top"><a href="#fighters-top">Back to the fighters</a></p></section>')
+    return "\n".join(h)
+
+
+def fighters_html():
+    pieces = MOVES["pieces"]
+    nav = "".join(
+        f'<li><a href="#{p["id"]}"><span class="glyph" aria-hidden="true">{PIECE_GLYPH[p["id"]]}</span>'
+        f'<span>{esc(p["name"])}</span><small>{esc(p["title"])}</small></a></li>' for p in pieces)
+    return (f'<nav class="roster-nav" aria-label="Fighters"><ul>{nav}</ul></nav>' + scheme_switch()
+            + "\n".join(fighter_html(p) for p in pieces))
+
+
+def roster_html():
+    """Promo page: one card per fighter, linking to its move list."""
+    cards = []
+    for p in MOVES["pieces"]:
+        m = MEDIA_BY_ID.get(f'{p["id"]}_duel')
+        pm = next(x for x in p["moves"] if x["group"] == "power_move")
+        mg = next(x for x in p["moves"] if x["id"] == "M-large")
+        img = picture(m, sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw") if m else ""
+        cards.append(
+            f'<li class="card piece-{p["id"]}"><a href="guide/fighters/#{p["id"]}">{img}'
+            f'<span class="card-body"><span class="eyebrow"><span aria-hidden="true">{PIECE_GLYPH[p["id"]]}</span> '
+            f'{esc(p["title"])}</span><strong>{esc(p["name"])}</strong>'
+            f'<span class="card-line">{esc(p["summary"])}</span>'
+            f'<span class="card-meta"><span>Magic: {esc(mg["name"].replace(" (large)", ""))}</span>'
+            f'<span>Power Move: {esc(pm["name"])}</span></span></span></a></li>')
+    return '<ul class="roster">' + "".join(cards) + "</ul>"
+
+
+# ---------------------------------------------------------------- media
+
+PREFIX = ""  # relative path from the current page to the site root, set per page
+
+
+def media_url(rel):
+    return f"{PREFIX}media/{rel}"
+
+
+def picture(item, sizes="100vw", cls="", eager=False):
+    w, h = item["width"], item["height"]
+    if item["kind"] == "clip":
+        src = media_url(item["thumb"])
+        srcset = ""
+    else:
+        src = media_url(item["thumb"])
+        srcset = f' srcset="{media_url(item["thumb"])} 480w, {media_url(item["file"])} {w}w" sizes="{sizes}"'
+    c = f' class="{cls}"' if cls else ""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return f'<img{c} src="{src}"{srcset} width="{w}" height="{h}" alt="{esc(item["title"])}: {esc(item["caption"])}" {load}>'
+
+
+def figure(item):
+    return (f'<figure class="shot" data-cat="{item["category"]}"><a href="{media_url(item["file"])}" data-lightbox '
+            f'data-caption="{esc(item["title"])}: {esc(item["caption"])}">'
+            f'{picture(item, sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw")}</a>'
+            f'<figcaption><strong>{esc(item["title"])}</strong> {esc(item["caption"])}</figcaption></figure>')
+
+
+def clip(item):
+    return (f'<figure class="shot clip" data-cat="{item["category"]} {item["scene"]}"><video src="{media_url(item["file"])}" poster="{media_url(item["thumb"])}" '
+            f'width="{item["width"]}" height="{item["height"]}" muted loop playsinline controls preload="none" '
+            f'aria-label="{esc(item["title"])}"></video>'
+            f'<figcaption><strong>{esc(item["title"])}</strong> {esc(item["caption"])} '
+            f'<span class="dur">{item["duration"]:.1f} s</span></figcaption></figure>')
+
+
+def gallery(ids, gid=""):
+    items = []
+    for i in ids:
+        if i not in MEDIA_BY_ID:
+            die(f"no media item '{i}' in site/media/manifest.json")
+        it = MEDIA_BY_ID[i]
+        items.append(clip(it) if it["kind"] == "clip" else figure(it))
+    return '<div class="gallery"' + (f' id="{gid}"' if gid else "") + ">" + "".join(items) + "</div>"
+
+
+PROMO_GROUPS = [
+    ("board", "The board", ["board_start", "board_midgame", "board_transition", "promotion", "result"]),
+    ("fight", "Duels", ["queen_magic", "rook_magic", "bishop_magic", "duel_combo", "duel_block", "knight_power",
+                        "king_air", "pawn_strong", "rook_duel"]),
+    ("clips", "Clips", ["queen_magic_clip", "rook_magic_clip", "bishop_magic_clip", "king_magic_clip",
+                        "knight_magic_clip", "pawn_magic_clip"]),
+    ("menus", "Menus and online", ["menu_title", "menu_versus", "training_room", "online_menu", "online_make_room",
+                                   "menu_settings"]),
+]
+
+
+def promo_gallery():
+    bar = ['<div class="filters" role="group" aria-label="Filter screenshots" data-for="promo-gallery">',
+           '<button type="button" data-filter="all" aria-pressed="true">All</button>']
+    bar += [f'<button type="button" data-filter="{g}" aria-pressed="false">{esc(t)}</button>' for g, t, _ in PROMO_GROUPS]
+    bar.append("</div>")
+    items = []
+    for g, _, ids in PROMO_GROUPS:
+        for i in ids:
+            it = MEDIA_BY_ID[i]
+            h = clip(it) if it["kind"] == "clip" else figure(it)
+            items.append(re.sub(r'data-cat="[^"]*"', f'data-cat="{g}"', h, count=1))
+    return "".join(bar) + '<div class="gallery" id="promo-gallery">' + "".join(items) + "</div>"
+
+
+def gallery_category(cats):
+    ids = [i["id"] for i in MEDIA["items"] if i["category"] in cats]
+    return gallery(ids)
+
+
+# ---------------------------------------------------------------- tiny Markdown
+
+def inline(s):
+    out, i = [], 0
+    for m in re.finditer(r"`([^`]+)`|\[\[([^\]]+)\]\]", s):
+        out.append(_inline_text(s[i:m.start()]))
+        if m.group(1) is not None:
+            out.append(f"<kbd>{esc(m.group(1))}</kbd>")
+        else:
+            out.append(f"<kbd>{esc(m.group(2))}</kbd>")
+        i = m.end()
+    out.append(_inline_text(s[i:]))
+    return "".join(out)
+
+
+def _inline_text(s):
+    s = esc(s).replace("&#x27;", "'").replace("&quot;", '"')
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{fix_href(m.group(2))}">{m.group(1)}</a>', s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
+    return s
+
+
+def fix_href(h):
+    h = html.unescape(h)
+    if h.startswith("/") and not h.startswith("//"):
+        # site-root link: make it relative to this page
+        h = PREFIX + h[1:]
+    for k, v in (("{PLAY}", PLAY_URL), ("{DOWNLOAD}", DOWNLOAD_URL)):
+        h = h.replace(k, v)
+    return esc(h)
+
+
+def md(text):
+    lines = text.strip("\n").split("\n")
+    out, i, n = [], 0, len(lines)
+    while i < n:
+        line = lines[i]
+        st = line.strip()
+        if not st:
+            i += 1
+            continue
+        if st.startswith("{{") and st.endswith("}}"):
+            out.append(directive(st[2:-2].strip()))
+            i += 1
+            continue
+        if st.startswith("<"):
+            buf = []
+            while i < n and lines[i].strip():
+                buf.append(lines[i])
+                i += 1
+            raw = "\n".join(buf)
+            raw = re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{PREFIX}', raw)
+            out.append(expand(raw))
+            continue
+        m = re.match(r"(#{1,4}) (.+?)(?:\s*\{#([\w-]+)\})?$", st)
+        if m:
+            lvl = len(m.group(1))
+            text_ = inline(m.group(2))
+            hid = m.group(3) or slug(m.group(2))
+            out.append(f'<h{lvl} id="{hid}">{text_}</h{lvl}>')
+            i += 1
+            continue
+        if st.startswith("|"):
+            rows = []
+            while i < n and lines[i].strip().startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+                i += 1
+            head, body = rows[0], [r for r in rows[1:] if not all(re.fullmatch(r":?-+:?", c) for c in r)]
+            t = ['<div class="table-wrap"><table><thead><tr>']
+            t += [f'<th scope="col">{inline(c)}</th>' for c in head]
+            t.append("</tr></thead><tbody>")
+            for r in body:
+                t.append("<tr>" + f'<th scope="row">{inline(r[0])}</th>' + "".join(f"<td>{inline(c)}</td>" for c in r[1:]) + "</tr>")
+            t.append("</tbody></table></div>")
+            out.append("".join(t))
+            continue
+        if st.startswith(">"):
+            buf = []
+            while i < n and lines[i].strip().startswith(">"):
+                buf.append(lines[i].strip()[1:].strip())
+                i += 1
+            out.append(f'<aside class="callout">{md(chr(10).join(buf))}</aside>')
+            continue
+        lm = re.match(r"([-*]|\d+\.) ", st)
+        if lm:
+            tag = "ol" if lm.group(1)[0].isdigit() else "ul"
+            items = []   # [text, [sub-items]]
+            while i < n and lines[i].strip():
+                s2 = lines[i].strip()
+                indented = lines[i].startswith("  ")
+                m2 = re.match(r"([-*]|\d+\.) (.*)", s2)
+                if m2 and indented and items:
+                    items[-1][1].append(m2.group(2))
+                elif m2:
+                    items.append([m2.group(2), []])
+                elif items:
+                    if items[-1][1]:
+                        items[-1][1][-1] += " " + s2
+                    else:
+                        items[-1][0] += " " + s2
+                i += 1
+            lis = []
+            for text_, subs in items:
+                sub = ("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in subs) + "</ul>") if subs else ""
+                lis.append(f"<li>{inline(text_)}{sub}</li>")
+            out.append(f"<{tag}>" + "".join(lis) + f"</{tag}>")
+            continue
+        buf = []
+        while i < n and lines[i].strip() and not re.match(r"(#{1,4} |\||>|[-*] |\d+\. |\{\{|<)", lines[i].strip()):
+            buf.append(lines[i].strip())
+            i += 1
+        out.append(f"<p>{inline(' '.join(buf))}</p>")
+    return "\n".join(out)
+
+
+def faq(text):
+    """'Q: question {#id}' lines followed by answer paragraphs -> <details> blocks; '## ' headings stay outside."""
+    out, buf, q = [], [], None
+
+    def flush():
+        body = "\n".join(buf)
+        if q is None:
+            if body.strip():
+                out.append(md(body))
+        else:
+            m = re.match(r"(.*?)\s*\{#([\w-]+)\}$", q)
+            qt, qid = (m.group(1), m.group(2)) if m else (q, slug(q))
+            out.append(f'<details class="faq" id="{qid}"><summary>{inline(qt)}</summary>{md(body)}</details>')
+
+    for line in text.strip().split("\n"):
+        if line.startswith("Q: ") or line.startswith("## "):
+            flush()
+            buf = []
+            if line.startswith("Q: "):
+                q = line[3:].strip()
+            else:
+                q = None
+                buf = [line]
+        else:
+            buf.append(line)
+    flush()
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- directives
+
+def directive(d):
+    name, _, arg = d.partition(" ")
+    arg = arg.strip()
+    if name == "moves":            # a section of guide/moves.md
+        body = moves_md_section(arg)
+        body = re.sub(r"^> .*$", "", body, flags=re.M)  # the 'generated' note is for the repo, not players
+        return md(body)
+    if name == "fighters":
+        return fighters_html()
+    if name == "promo_gallery":
+        return promo_gallery()
+    if name == "roster":
+        return roster_html()
+    if name == "gallery":
+        return gallery(arg.split())
+    if name == "category":
+        return gallery_category(arg.split())
+    if name == "shot":
+        return figure(MEDIA_BY_ID[arg])
+    if name == "clip":
+        return clip(MEDIA_BY_ID[arg])
+    if name == "picture":
+        return picture(MEDIA_BY_ID[arg], sizes="100vw")
+    if name == "scheme":
+        return scheme_switch()
+    if name == "combo":
+        return combo_html(arg)
+    if name == "play":
+        return PLAY_URL
+    if name == "download":
+        return DOWNLOAD_URL
+    if name == "version":
+        return esc(MEDIA.get("game_version", ""))
+    if name == "count":
+        return str(sum(len(p["moves"]) for p in MOVES["pieces"]))
+    if name == "root":
+        return PREFIX or "./"
+    die(f"unknown directive '{{{{{d}}}}}'")
+
+
+def expand(s):
+    return re.sub(r"\{\{([^{}]+)\}\}", lambda m: directive(m.group(1).strip()), s)
+
+
+# ---------------------------------------------------------------- pages
+
+GUIDE_NAV = [
+    ("guide/", "Guide home"),
+    ("guide/rules/", "Board and Duels"),
+    ("guide/fighters/", "Fighters and moves"),
+    ("guide/controls/", "Controls"),
+    ("guide/modes/", "Modes and AI"),
+    ("guide/online/", "Online play"),
+    ("guide/faq/", "FAQ"),
+]
+
+
+def read_page(path):
+    with open(path, encoding="utf-8") as f:
+        raw = f.read()
+    meta = {}
+    m = re.match(r"---\n(.*?)\n---\n", raw, re.S)
+    if m:
+        for line in m.group(1).splitlines():
+            k, _, v = line.partition(":")
+            meta[k.strip()] = v.strip()
+        raw = raw[m.end():]
+    return meta, raw
+
+
+CURRENT = ' aria-current="page"'
+
+
+def render(rel_src, url):
+    """url: the page's path from the site root, e.g. 'guide/rules/' or '' for home."""
+    global PREFIX
+    depth = url.count("/")
+    PREFIX = "../" * depth
+    meta, body = read_page(os.path.join(SRC, "pages", rel_src))
+    if rel_src.endswith(".md"):
+        content = faq(body) if meta.get("format") == "faq" else md(body)
+    else:
+        content = expand(body)
+    with open(os.path.join(SRC, "layout.html"), encoding="utf-8") as f:
+        layout = f.read()
+    is_guide = url.startswith("guide/")
+    side = ""
+    if is_guide:
+        links = "".join(
+            f'<li><a href="{PREFIX}{u}"{CURRENT if u == url else ""}>{esc(t)}</a></li>'
+            for u, t in GUIDE_NAV)
+        side = f'<nav class="guide-nav" aria-label="Player guide"><p class="guide-nav-title">Player guide</p><ul>{links}</ul></nav>'
+        idx = [u for u, _ in GUIDE_NAV].index(url)
+        pager = ['<nav class="pager" aria-label="Next and previous pages">']
+        if idx > 0:
+            u, t = GUIDE_NAV[idx - 1]
+            pager.append(f'<a class="prev" href="{PREFIX}{u}"><small>Previous</small>{esc(t)}</a>')
+        if idx < len(GUIDE_NAV) - 1:
+            u, t = GUIDE_NAV[idx + 1]
+            pager.append(f'<a class="next" href="{PREFIX}{u}"><small>Next</small>{esc(t)}</a>')
+        pager.append("</nav>")
+        content = f'<article class="prose">{content}{"".join(pager)}</article>'
+    title = meta.get("title", "Gambit Fighters")
+    full_title = title if title.startswith("Gambit Fighters") else f"{title} · Gambit Fighters"
+    social = MEDIA_BY_ID[meta.get("image", "board_transition")]
+    vals = {
+        "title": esc(full_title),
+        "description": esc(meta.get("description", "")),
+        "root": PREFIX or "./",
+        "canonical": SITE_URL + url,
+        "og_image": SITE_URL + "media/" + social["file"],
+        "body_class": meta.get("class", "guide" if is_guide else "page"),
+        "side": side,
+        "content": content,
+        "play": PLAY_URL,
+        "download": DOWNLOAD_URL,
+        "version": esc(MEDIA.get("game_version", "")),
+        "nav_home": ' aria-current="page"' if url == "" else "",
+        "nav_guide": ' aria-current="page"' if is_guide else "",
+        "base_tag": "",
+    }
+    if url == "404.html":
+        vals["root"] = SITE_BASE
+        vals["canonical"] = SITE_URL
+        vals["base_tag"] = f'<base href="{SITE_BASE}">'
+    page = re.sub(r"\{\{(\w+)\}\}", lambda m: vals[m.group(1)], layout)
+    dest = os.path.join(OUT, url, "index.html") if url.endswith("/") or url == "" else os.path.join(OUT, url)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    with open(dest, "w", encoding="utf-8") as f:
+        f.write(page)
+    return dest
+
+
+PAGES = [
+    ("index.html", ""),
+    ("guide/index.md", "guide/"),
+    ("guide/rules.md", "guide/rules/"),
+    ("guide/fighters.html", "guide/fighters/"),
+    ("guide/controls.md", "guide/controls/"),
+    ("guide/modes.md", "guide/modes/"),
+    ("guide/online.md", "guide/online/"),
+    ("guide/faq.md", "guide/faq/"),
+    ("404.html", "404.html"),
+]
+
+
+def check_moves_coverage():
+    """Every move name and combo in guide/moves.md must be in the built fighters page."""
+    with open(os.path.join(OUT, "guide/fighters/index.html"), encoding="utf-8") as f:
+        page = html.unescape(f.read())
+    missing = []
+    for line in MOVES_MD.splitlines():
+        if not line.startswith("|") or "---" in line:
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if cells[0] in ("Attack", "Move", "Action"):
+            continue
+        for name in re.split(r" → ", cells[-1]) if "→" in cells[-1] and cells[0] not in ("Light", "Strong") and False else []:
+            pass
+    # Names come straight from the move tables in moves.md.
+    for p in re.split(r"^### ", MOVES_MD, flags=re.M)[1:]:
+        for line in p.splitlines():
+            if line.startswith("|") and "---" not in line:
+                cells = [c.strip() for c in line.strip("|").split("|")]
+                if cells[0] in ("Attack", "Move"):
+                    continue
+                if len(cells) == 3:      # attack, keys, variants
+                    names = [x.strip() for x in cells[2].split("→")]
+                else:                    # move, keys, cost, what
+                    names = [cells[0]]
+                missing += [n for n in names if n and n not in page]
+    if missing:
+        die(f"moves in guide/moves.md missing from the fighters page: {missing[:10]}")
+
+
+def build():
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    for rel, url in PAGES:
+        render(rel, url)
+    shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"))
+    media_out = os.path.join(OUT, "media")
+    shutil.copytree(os.path.join(ROOT, "site/media"), media_out, ignore=shutil.ignore_patterns("manifest.json", ".DS_Store"))
+    open(os.path.join(OUT, ".nojekyll"), "w").close()
+    with open(os.path.join(OUT, "robots.txt"), "w") as f:
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
+    with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for _, url in PAGES:
+            if url != "404.html":
+                f.write(f"  <url><loc>{SITE_URL}{url}</loc></url>\n")
+        f.write("</urlset>\n")
+    check_moves_coverage()
+    total = sum(os.path.getsize(os.path.join(d, x)) for d, _, fs in os.walk(OUT) for x in fs)
+    print(f"built {len(PAGES)} pages into _site/ ({total / 1e6:.1f} MB)")
+
+
+# ---------------------------------------------------------------- gh-pages
+
+def git(*args, env=None, input=None):
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, env=env, input=input)
+    if r.returncode:
+        die(f"git {' '.join(args)} failed: {r.stderr.strip()}")
+    return r.stdout.strip()
+
+
+def commit_gh_pages():
+    """Commit _site/ as the whole tree of the local gh-pages branch, without touching the working tree."""
+    src_rev = git("rev-parse", "--short", "HEAD")
+    dirty = git("status", "--porcelain", "--", "src", "guide", "data", "site", "tools")
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ, GIT_INDEX_FILE=os.path.join(tmp, "index"))
+        git("--work-tree", OUT, "add", "--all", "--force", ".", env=env)
+        tree = git("write-tree", env=env)
+    parent = subprocess.run(["git", "rev-parse", "--verify", "-q", "refs/heads/gh-pages"], cwd=ROOT,
+                            capture_output=True, text=True).stdout.strip()
+    if parent and git("rev-parse", f"{parent}^{{tree}}") == tree:
+        print("gh-pages is already up to date")
+        return
+    msg = f"Build site from {src_rev}" + (" (with uncommitted changes)" if dirty else "")
+    args = ["commit-tree", tree, "-m", msg] + (["-p", parent] if parent else [])
+    commit = git(*args)
+    git("update-ref", "refs/heads/gh-pages", commit, *([parent] if parent else []))
+    print(f"gh-pages -> {commit[:10]}: {msg}")
+
+
+if __name__ == "__main__":
+    flags = set(sys.argv[1:])
+    unknown = flags - {"--no-commit"}
+    if unknown:
+        die(f"unknown option {sorted(unknown)}; see the top of this file")
+    build()
+    if "--no-commit" not in flags:
+        commit_gh_pages()

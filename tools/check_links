@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Check every link in the built site.
+
+    tools/check_links               internal links: every href, src, srcset and poster in _site/ points at a file
+                                    that exists, and every #fragment at an id on that page
+    tools/check_links --external    also fetch each external URL once and fail on errors
+
+Run tools/build_site first. Standard library only.
+"""
+import html.parser
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, "_site")
+SITE_BASE = "/GambitChess/"   # the 404 page uses root-relative links under this base (see tools/build_site)
+SITE_URL = "https://princemanjee.github.io/GambitChess/"   # links to the site itself are checked against _site/
+
+
+class Page(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links, self.ids, self.base = [], set(), None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.add(a["id"])
+        if tag == "base" and a.get("href"):
+            self.base = a["href"]
+        for k in ("href", "src", "poster"):
+            if a.get(k) is not None and not (tag == "base" and k == "href"):
+                self.links.append((tag, a[k]))
+        if a.get("srcset"):
+            for part in a["srcset"].split(","):
+                self.links.append((tag, part.strip().split(" ")[0]))
+
+
+def parse(path):
+    p = Page()
+    with open(path, encoding="utf-8") as f:
+        p.feed(f.read())
+    return p
+
+
+def target_file(page_path, url, base):
+    """The file in _site a relative or root-relative URL points at, or None if it leaves the site."""
+    path = urllib.parse.unquote(url.split("#")[0].split("?")[0])
+    if base and not path.startswith("/"):
+        path = base + path
+    if path.startswith("/"):
+        if not path.startswith(SITE_BASE):
+            return None
+        f = os.path.join(SITE, path[len(SITE_BASE):])
+    elif path == "":
+        f = page_path
+    else:
+        f = os.path.normpath(os.path.join(os.path.dirname(page_path), path))
+    if os.path.isdir(f) or path.endswith("/"):
+        f = os.path.join(f, "index.html")
+    return f
+
+
+def main():
+    external = "--external" in sys.argv[1:]
+    if not os.path.isdir(SITE):
+        sys.exit("check_links: no _site/; run tools/build_site first")
+    pages = {}
+    for d, _, files in os.walk(SITE):
+        for name in files:
+            if name.endswith(".html"):
+                pages[os.path.join(d, name)] = None
+    for p in pages:
+        pages[p] = parse(p)
+
+    errors, ext, count = [], {}, 0
+    for path, page in sorted(pages.items()):
+        rel = os.path.relpath(path, SITE)
+        for tag, url in page.links:
+            count += 1
+            if url.startswith(SITE_URL):
+                url = SITE_BASE + url[len(SITE_URL):]
+            u = urllib.parse.urlsplit(url)
+            if u.scheme in ("http", "https"):
+                ext.setdefault(url, rel)
+                continue
+            if u.scheme in ("mailto", "tel", "data"):
+                continue
+            if u.scheme:
+                errors.append(f"{rel}: unexpected link scheme {url}")
+                continue
+            f = target_file(path, url, page.base)
+            if f is None or not f.startswith(SITE):
+                errors.append(f"{rel}: {url} leaves the site")
+                continue
+            if not os.path.isfile(f):
+                errors.append(f"{rel}: {url} -> missing {os.path.relpath(f, SITE)}")
+                continue
+            if u.fragment:
+                target = pages.get(f)
+                if target is None:
+                    errors.append(f"{rel}: {url} has a #fragment but is not a page")
+                elif u.fragment not in target.ids:
+                    errors.append(f"{rel}: {url} -> no id '{u.fragment}' in {os.path.relpath(f, SITE)}")
+
+    if external:
+        for url, rel in sorted(ext.items()):
+            req = urllib.request.Request(url, method="GET", headers={"User-Agent": "site-link-check/1.0"})
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    status = r.status
+            except urllib.error.HTTPError as e:
+                status = e.code
+            except Exception as e:  # noqa: BLE001 - report any network failure
+                errors.append(f"{rel}: {url} -> {e}")
+                continue
+            if status >= 400:
+                errors.append(f"{rel}: {url} -> HTTP {status}")
+            else:
+                print(f"  ok {status} {url}")
+
+    for e in errors:
+        print("BROKEN", e)
+    kind = "internal and external" if external else "internal"
+    print(f"links: {len(pages)} pages, {count} links, {len(ext)} external URLs"
+          f"{' (not fetched; use --external)' if not external else ''}, {len(errors)} broken ({kind} checked)")
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == "__main__":
+    main()
