@@ -1,0 +1,4 @@
+# The board in its start position.
+wait 90
+shot board_start
+quit

@@ -1,0 +1,34 @@
+# The promotion chooser, then the result screen (White withdraws).
+tap Left
+wait 4
+tap Left
+wait 4
+tap Left
+wait 4
+tap Left
+wait 4
+tap Up
+wait 4
+tap Up
+wait 4
+tap Up
+wait 4
+tap Up
+wait 4
+tap Up
+wait 4
+tap Enter
+wait 10
+tap Up
+wait 4
+tap Enter
+wait 60
+shot promotion
+tap Escape
+wait 20
+tap Q
+wait 20
+tap Q
+wait 220
+shot result
+quit
