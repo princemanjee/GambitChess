@@ -16,7 +16,7 @@ Needs a Mac with a display, `ffmpeg`, `cwebp` and `python3`.
   so no player's saves or settings are touched.
 - The build runs with `--fixed-fps 60`: game time advances 1/60 s per rendered frame however slow the capture is, so
   clips play back at true speed.
-- `encode.py` turns the raw frames into web media: shots become WebP (1600 px wide, plus a 480 px thumbnail), clips
+- `encode.py` paints out the debug fps counter (the game has no switch for it) and turns the raw frames into web media: shots become WebP (1600 px wide, plus a 480 px thumbnail), clips
   become H.264 MP4 (1280 px, no audio, `faststart`) with a WebP poster.
 
 ## Output

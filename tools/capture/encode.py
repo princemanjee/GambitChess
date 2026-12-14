@@ -18,12 +18,28 @@ def png_size(p):
     return struct.unpack(">II", h[16:24])
 
 
+def delogo(w, h):
+    """ffmpeg filter that paints out the game's debug fps counter (bottom-right of its 1280x720 layout).
+    The game has no switch to hide it, so promo media is cleaned here."""
+    s = w / 1280
+    x, y, bw, bh = round(1128 * s), round(640 * s), round(146 * s), round(26 * s)
+    return f"delogo=x={x}:y={y}:w={bw}:h={bh}"
+
+
+def clean_png(src, tmp):
+    w, h = png_size(src)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", delogo(w, h), str(tmp)], check=True)
+    return tmp
+
+
 def webp(src, dst, width, q):
     w, h = png_size(src)
+    src = clean_png(src, dst.parent / ".clean.png")
     width = min(width, w)
     height = round(h * width / w)
     dst.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["cwebp", "-quiet", "-q", str(q), "-m", "6", "-resize", str(width), str(height), str(src), "-o", str(dst)], check=True)
+    src.unlink()
     return width, height
 
 
@@ -78,7 +94,7 @@ def main():
             w, h = png_size(frames[0])
             cw = min(CLIP_W, w)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(cd / "f%04d.png"),
-                            "-vf", f"scale={cw}:-2:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "27",
+                            "-vf", f"{delogo(w, h)},scale={cw}:-2:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "27",
                             "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(f)], check=True)
             webp(frames[len(frames) // 2], out / "thumbs" / f"{name}.webp", THUMB_W, 75)
             items.append({"id": name, "kind": "clip", "scene": scene, **meta, "file": f"clips/{name}.mp4",
