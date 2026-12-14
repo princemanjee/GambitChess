@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Gambit Fighters: chess where every capture is a Duel</title>
+<meta name="description" content="Play chess where every capture attempt is fought out as a one-on-one Duel. Six fighters, full move lists, play against the computer or online with a friend. Free in your browser, or download for Windows and macOS.">
+<meta name="theme-color" content="#16123a">
+<link rel="canonical" href="https://princemanjee.github.io/GambitChess/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gambit Fighters: chess where every capture is a Duel">
+<meta property="og:description" content="Play chess where every capture attempt is fought out as a one-on-one Duel. Six fighters, full move lists, play against the computer or online with a friend. Free in your browser, or download for Windows and macOS.">
+<meta property="og:image" content="https://princemanjee.github.io/GambitChess/media/shots/board_transition.webp">
+<meta property="og:url" content="https://princemanjee.github.io/GambitChess/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/site.css?v=e2f8d24d">
+<script>document.documentElement.classList.add("js");try{var s=localStorage.getItem("gf-scheme");if(s)document.documentElement.dataset.scheme=s}catch(e){}</script>
+<script src="./assets/site.js?v=e2f8d24d" defer></script>
+</head>
+<body class="page home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="./"><img src="./assets/icon.svg" width="32" height="32" alt=""><span>Gambit Fighters</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><span class="bars" aria-hidden="true"></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <ul>
+        <li><a href="./" aria-current="page">Home</a></li>
+        <li><a href="./#fighters">Fighters</a></li>
+        <li><a href="./#gallery">Screenshots</a></li>
+        <li><a href="./guide/">Player guide</a></li>
+        <li><a class="btn btn-small" href="https://gambit.port0.org">Play free</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="frame">
+
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media">
+    <video data-autoplay muted loop playsinline preload="none" poster="media/shots/queen_magic.webp" aria-hidden="true" tabindex="-1">
+      <source src="media/clips/queen_magic_clip.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Chess, with consequences</p>
+      <h1 id="hero-title">Gambit Fighters<span>Every capture attempt is a Duel.</span></h1>
+      <p class="lead">Move your pieces under ordinary chess rules. Then try to take one, and the camera dives onto the square: Attacker and Defender fight it out, one on one, for sixty seconds. Win the Duel and the square is yours. Lose it and your piece is gone.</p>
+      <div class="cta">
+        <a class="btn" href="https://gambit.port0.org">Play free in your browser</a>
+        <a class="btn btn-ghost" href="https://gambit.port0.org/download/">Download for Windows and macOS</a>
+      </div>
+      <p class="hero-note">Free · Local two-player, Versus AI and online with a friend · <a href="guide/">Read the player guide</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section checker" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it plays</p>
+      <h2 id="how-title">A chess game that fights back</h2>
+      <p class="lead">You know the board already. Castling, en passant and promotion all work. What changes is the moment you reach for an enemy piece.</p>
+    </div>
+    <ol class="steps">
+      <li><img src="media/thumbs/board_midgame.webp" srcset="media/thumbs/board_midgame.webp 480w, media/shots/board_midgame.webp 1600w" sizes="100vw" width="1600" height="900" alt="A game under way: A few moves in, the courts face off across the board." loading="lazy" decoding="async"><div class="step-body"><h3>Move</h3><p>Play chess as normal, with the mouse, keyboard or a gamepad. Quiet moves are just moves.</p></div></li>
+      <li><img src="media/thumbs/board_transition.webp" srcset="media/thumbs/board_transition.webp 480w, media/shots/board_transition.webp 1600w" sizes="100vw" width="1600" height="900" alt="Into the Duel: A capture attempt: the camera dives from the board into the fight." loading="lazy" decoding="async"><div class="step-body"><h3>Clash</h3><p>Move onto an enemy piece and the board gives way to an arena. The two pieces fight a sixty-second Duel.</p></div></li>
+      <li><img src="media/thumbs/queen_magic.webp" srcset="media/thumbs/queen_magic.webp 480w, media/shots/queen_magic.webp 1600w" sizes="100vw" width="1600" height="900" alt="Queen: Magic: The Queen&#x27;s large Magic (Down, Down-Forward, Forward, then Strong)." loading="lazy" decoding="async"><div class="step-body"><h3>Hold the square</h3><p>If the Attacker wins, the capture stands. If the Defender wins, the Attacker is removed and the Defender stays put.</p></div></li>
+    </ol>
+    <ul class="outcomes">
+      <li><strong>Capture or Repelled</strong><span>A Duel decides every capture. A Pawn can turn back a Queen.</span></li>
+      <li><strong>Last Stand</strong><span>Checkmate is not the end: the mated King fights the checking piece for one last chance.</span></li>
+      <li><strong>King's Duel</strong><span>No draws. Stalemate and repetition send the two Kings into the arena to settle it.</span></li>
+      <li><strong>The crown falls</strong><span>A King that loses any Duel loses the game, so think twice before sending it in.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="fighters" aria-labelledby="fighters-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Six fighters</p>
+      <h2 id="fighters-title">Every piece fights its own way</h2>
+      <p class="lead">Each piece has its own fighter, with Light and Strong attacks in three named versions, air and powered forms, a Magic attack and a Power Move. That is 168 moves in all, and every one is in the guide with its keys.</p>
+    </div>
+    <ul class="roster"><li class="card piece-pawn"><a href="guide/fighters/#pawn"><span class="card-img"><img src="media/thumbs/pawn_duel.webp" srcset="media/thumbs/pawn_duel.webp 480w, media/shots/pawn_duel.webp 1600w" sizes="(min-width: 700px) 50vw, 100vw" width="1600" height="900" alt="Pawn in a Duel: The Pawn steps into the arena." loading="lazy" decoding="async"></span><span class="card-body"><span class="eyebrow"><span aria-hidden="true">♟</span> Spear-bearer</span><strong>Pawn</strong><span class="card-line">Quick and light on their feet. The spear gives good reach.</span><span class="card-meta"><span>Magic: Spear-point energy blast</span><span>Power Move: Phalanx Rush</span></span></span></a></li><li class="card piece-knight"><a href="guide/fighters/#knight"><span class="card-img"><img src="media/thumbs/knight_duel.webp" srcset="media/thumbs/knight_duel.webp 480w, media/shots/knight_duel.webp 1600w" sizes="(min-width: 700px) 50vw, 100vw" width="1600" height="900" alt="Knight in a Duel: The Knight steps into the arena." loading="lazy" decoding="async"></span><span class="card-body"><span class="eyebrow"><span aria-hidden="true">♞</span> Armoured Lancer</span><strong>Knight</strong><span class="card-line">Heavy and armoured: takes 10% less damage.</span><span class="card-meta"><span>Magic: Lance-Charge Shockwave</span><span>Power Move: Cavalry Charge</span></span></span></a></li><li class="card piece-bishop"><a href="guide/fighters/#bishop"><span class="card-img"><img src="media/thumbs/bishop_duel.webp" srcset="media/thumbs/bishop_duel.webp 480w, media/shots/bishop_duel.webp 1600w" sizes="(min-width: 700px) 50vw, 100vw" width="1600" height="900" alt="Bishop in a Duel: The Bishop steps into the arena." loading="lazy" decoding="async"></span><span class="card-body"><span class="eyebrow"><span aria-hidden="true">♝</span> Storm Cleric</span><strong>Bishop</strong><span class="card-line">Quick. Strikes with a crosier and calls down lightning.</span><span class="card-meta"><span>Magic: Lightning bolt</span><span>Power Move: Judgement</span></span></span></a></li><li class="card piece-rook"><a href="guide/fighters/#rook"><span class="card-img"><img src="media/thumbs/rook_duel.webp" srcset="media/thumbs/rook_duel.webp 480w, media/shots/rook_duel.webp 1600w" sizes="(min-width: 700px) 50vw, 100vw" width="1600" height="900" alt="Rook in a Duel: The Rook steps into the arena." loading="lazy" decoding="async"></span><span class="card-body"><span class="eyebrow"><span aria-hidden="true">♜</span> Stone Warden</span><strong>Rook</strong><span class="card-line">On the board the Rook is a castle; in a Duel it becomes a huge stone golem. Slow, takes 30% less damage, and hits a long way.</span><span class="card-meta"><span>Magic: Boulder</span><span>Power Move: Landslide</span></span></span></a></li><li class="card piece-queen"><a href="guide/fighters/#queen"><span class="card-img"><img src="media/thumbs/queen_duel.webp" srcset="media/thumbs/queen_duel.webp 480w, media/shots/queen_duel.webp 1600w" sizes="(min-width: 700px) 50vw, 100vw" width="1600" height="900" alt="Queen in a Duel: The Queen steps into the arena." loading="lazy" decoding="async"></span><span class="card-body"><span class="eyebrow"><span aria-hidden="true">♛</span> Crowned Duelist</span><strong>Queen</strong><span class="card-line">Quick, with sabre work and a tiara beam.</span><span class="card-meta"><span>Magic: Tiara beam</span><span>Power Move: Royal Storm</span></span></span></a></li><li class="card piece-king"><a href="guide/fighters/#king"><span class="card-img"><img src="media/thumbs/king_duel.webp" srcset="media/thumbs/king_duel.webp 480w, media/shots/king_duel.webp 1600w" sizes="(min-width: 700px) 50vw, 100vw" width="1600" height="900" alt="King in a Duel: The King steps into the arena." loading="lazy" decoding="async"></span><span class="card-body"><span class="eyebrow"><span aria-hidden="true">♚</span> Sceptre Lord</span><strong>King</strong><span class="card-line">Heavy, with the longest reach and hardest ordinary hits.</span><span class="card-meta"><span>Magic: Shockwave</span><span>Power Move: Checkmate</span></span></span></a></li></ul>
+    <p style="margin-top:1.5rem"><a class="btn btn-ghost" href="guide/fighters/">See every move and key combination</a></p>
+  </div>
+</section>
+
+<section class="section checker" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What's in the box</p>
+      <h2 id="features-title">Built for a couch, a desk or a browser tab</h2>
+    </div>
+    <ul class="features">
+      <li data-glyph="♚"><strong>Local two-player</strong><span>Two players on one keyboard, or a gamepad each. White on WASD, Black on the arrows and numpad.</span></li>
+      <li data-glyph="♞"><strong>Versus AI, three levels</strong><span>Easy, Normal or Hard. One setting sets how well the computer plays the board and how well it fights.</span></li>
+      <li data-glyph="♛"><strong>Online with a friend</strong><span>Make a room, read out its six-character code, and play with a chess clock. Browser and desktop players can meet.</span></li>
+      <li data-glyph="♜"><strong>Training room</strong><span>Pick any fighter and practise against a dummy, with the move list on screen and the Power meter kept full if you like.</span></li>
+      <li data-glyph="♝"><strong>Keyboard, mouse or gamepad</strong><span>Two gamepads are supported, and every key and button can be remapped in Settings.</span></li>
+      <li data-glyph="♟"><strong>Plain chess too</strong><span>Turn Duels off and captures happen on the board as normal. Games save themselves, and export as PGN.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Screenshots and clips</p>
+      <h2 id="gallery-title">Straight from the game</h2>
+      <p class="lead">Every image here was captured from the release build. Select a screenshot to see it full size.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter screenshots" data-for="promo-gallery"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="board" aria-pressed="false">The board</button><button type="button" data-filter="fight" aria-pressed="false">Duels</button><button type="button" data-filter="clips" aria-pressed="false">Clips</button><button type="button" data-filter="menus" aria-pressed="false">Menus and online</button></div><div class="gallery" id="promo-gallery"><figure class="shot" data-cat="board"><a href="media/shots/board_start.webp" data-lightbox data-caption="The board: The opening position, with every piece ready to fight for its square."><img src="media/thumbs/board_start.webp" srcset="media/thumbs/board_start.webp 480w, media/shots/board_start.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="The board: The opening position, with every piece ready to fight for its square." loading="lazy" decoding="async"></a><figcaption><strong>The board</strong> The opening position, with every piece ready to fight for its square.</figcaption></figure><figure class="shot" data-cat="board"><a href="media/shots/board_midgame.webp" data-lightbox data-caption="A game under way: A few moves in, the courts face off across the board."><img src="media/thumbs/board_midgame.webp" srcset="media/thumbs/board_midgame.webp 480w, media/shots/board_midgame.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="A game under way: A few moves in, the courts face off across the board." loading="lazy" decoding="async"></a><figcaption><strong>A game under way</strong> A few moves in, the courts face off across the board.</figcaption></figure><figure class="shot" data-cat="board"><a href="media/shots/board_transition.webp" data-lightbox data-caption="Into the Duel: A capture attempt: the camera dives from the board into the fight."><img src="media/thumbs/board_transition.webp" srcset="media/thumbs/board_transition.webp 480w, media/shots/board_transition.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Into the Duel: A capture attempt: the camera dives from the board into the fight." loading="lazy" decoding="async"></a><figcaption><strong>Into the Duel</strong> A capture attempt: the camera dives from the board into the fight.</figcaption></figure><figure class="shot" data-cat="board"><a href="media/shots/promotion.webp" data-lightbox data-caption="Promotion: A Pawn reaching the far rank chooses what it becomes."><img src="media/thumbs/promotion.webp" srcset="media/thumbs/promotion.webp 480w, media/shots/promotion.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Promotion: A Pawn reaching the far rank chooses what it becomes." loading="lazy" decoding="async"></a><figcaption><strong>Promotion</strong> A Pawn reaching the far rank chooses what it becomes.</figcaption></figure><figure class="shot" data-cat="board"><a href="media/shots/result.webp" data-lightbox data-caption="The result: Who won and how the game ended."><img src="media/thumbs/result.webp" srcset="media/thumbs/result.webp 480w, media/shots/result.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="The result: Who won and how the game ended." loading="lazy" decoding="async"></a><figcaption><strong>The result</strong> Who won and how the game ended.</figcaption></figure><figure class="shot" data-cat="fight"><a href="media/shots/queen_magic.webp" data-lightbox data-caption="Queen: Magic: The Queen&#x27;s large Magic (Down, Down-Forward, Forward, then Strong)."><img src="media/thumbs/queen_magic.webp" srcset="media/thumbs/queen_magic.webp 480w, media/shots/queen_magic.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Queen: Magic: The Queen&#x27;s large Magic (Down, Down-Forward, Forward, then Strong)." loading="lazy" decoding="async"></a><figcaption><strong>Queen: Magic</strong> The Queen&#x27;s large Magic (Down, Down-Forward, Forward, then Strong).</figcaption></figure><figure class="shot" data-cat="fight"><a href="media/shots/rook_magic.webp" data-lightbox data-caption="Rook: Magic: The Rook&#x27;s large Magic (Down, Down-Forward, Forward, then Strong)."><img src="media/thumbs/rook_magic.webp" srcset="media/thumbs/rook_magic.webp 480w, media/shots/rook_magic.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Rook: Magic: The Rook&#x27;s large Magic (Down, Down-Forward, Forward, then Strong)." loading="lazy" decoding="async"></a><figcaption><strong>Rook: Magic</strong> The Rook&#x27;s large Magic (Down, Down-Forward, Forward, then Strong).</figcaption></figure><figure class="shot" data-cat="fight"><a href="media/shots/bishop_magic.webp" data-lightbox data-caption="Bishop: Magic: The Bishop&#x27;s large Magic (Down, Down-Forward, Forward, then Strong)."><img src="media/thumbs/bishop_magic.webp" srcset="media/thumbs/bishop_magic.webp 480w, media/shots/bishop_magic.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Bishop: Magic: The Bishop&#x27;s large Magic (Down, Down-Forward, Forward, then Strong)." loading="lazy" decoding="async"></a><figcaption><strong>Bishop: Magic</strong> The Bishop&#x27;s large Magic (Down, Down-Forward, Forward, then Strong).</figcaption></figure><figure class="shot" data-cat="fight"><a href="media/shots/duel_combo.webp" data-lightbox data-caption="Combos: Landing hits unanswered builds the Combo counter and the damage bonus."><img src="media/thumbs/duel_combo.webp" srcset="media/thumbs/duel_combo.webp 480w, media/shots/duel_combo.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Combos: Landing hits unanswered builds the Combo counter and the damage bonus." loading="lazy" decoding="async"></a><figcaption><strong>Combos</strong> Landing hits unanswered builds the Combo counter and the damage bonus.</figcaption></figure><figure class="shot" data-cat="fight"><a href="media/shots/duel_block.webp" data-lightbox data-caption="Block: Hold Block to take less damage; the Block meter drains as you hold it."><img src="media/thumbs/duel_block.webp" srcset="media/thumbs/duel_block.webp 480w, media/shots/duel_block.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Block: Hold Block to take less damage; the Block meter drains as you hold it." loading="lazy" decoding="async"></a><figcaption><strong>Block</strong> Hold Block to take less damage; the Block meter drains as you hold it.</figcaption></figure><figure class="shot" data-cat="fight"><a href="media/shots/knight_power.webp" data-lightbox data-caption="Knight: powered attack: The Knight&#x27;s powered Strong attack (Power + Strong, spends a Power bar)."><img src="media/thumbs/knight_power.webp" srcset="media/thumbs/knight_power.webp 480w, media/shots/knight_power.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Knight: powered attack: The Knight&#x27;s powered Strong attack (Power + Strong, spends a Power bar)." loading="lazy" decoding="async"></a><figcaption><strong>Knight: powered attack</strong> The Knight&#x27;s powered Strong attack (Power + Strong, spends a Power bar).</figcaption></figure><figure class="shot" data-cat="fight"><a href="media/shots/king_air.webp" data-lightbox data-caption="King: aerial attack: The King&#x27;s aerial Strong attack (jump, then Strong)."><img src="media/thumbs/king_air.webp" srcset="media/thumbs/king_air.webp 480w, media/shots/king_air.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="King: aerial attack: The King&#x27;s aerial Strong attack (jump, then Strong)." loading="lazy" decoding="async"></a><figcaption><strong>King: aerial attack</strong> The King&#x27;s aerial Strong attack (jump, then Strong).</figcaption></figure><figure class="shot" data-cat="fight"><a href="media/shots/pawn_strong.webp" data-lightbox data-caption="Pawn: Strong attack: The Pawn&#x27;s Strong attack (Strong, G on the keyboard)."><img src="media/thumbs/pawn_strong.webp" srcset="media/thumbs/pawn_strong.webp 480w, media/shots/pawn_strong.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Pawn: Strong attack: The Pawn&#x27;s Strong attack (Strong, G on the keyboard)." loading="lazy" decoding="async"></a><figcaption><strong>Pawn: Strong attack</strong> The Pawn&#x27;s Strong attack (Strong, G on the keyboard).</figcaption></figure><figure class="shot" data-cat="fight"><a href="media/shots/rook_duel.webp" data-lightbox data-caption="Rook in a Duel: The Rook steps into the arena."><img src="media/thumbs/rook_duel.webp" srcset="media/thumbs/rook_duel.webp 480w, media/shots/rook_duel.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Rook in a Duel: The Rook steps into the arena." loading="lazy" decoding="async"></a><figcaption><strong>Rook in a Duel</strong> The Rook steps into the arena.</figcaption></figure><figure class="shot clip" data-cat="clips"><video src="media/clips/queen_magic_clip.mp4" poster="media/thumbs/queen_magic_clip.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Queen: Magic in motion"></video><figcaption><strong>Queen: Magic in motion</strong> The Queen casts a large Magic (Down, Down-Forward, Forward, then Strong). <span class="dur">1.8 s</span></figcaption></figure><figure class="shot clip" data-cat="clips"><video src="media/clips/rook_magic_clip.mp4" poster="media/thumbs/rook_magic_clip.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Rook: Magic in motion"></video><figcaption><strong>Rook: Magic in motion</strong> The Rook casts a large Magic (Down, Down-Forward, Forward, then Strong). <span class="dur">1.8 s</span></figcaption></figure><figure class="shot clip" data-cat="clips"><video src="media/clips/bishop_magic_clip.mp4" poster="media/thumbs/bishop_magic_clip.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Bishop: Magic in motion"></video><figcaption><strong>Bishop: Magic in motion</strong> The Bishop casts a large Magic (Down, Down-Forward, Forward, then Strong). <span class="dur">1.8 s</span></figcaption></figure><figure class="shot clip" data-cat="clips"><video src="media/clips/king_magic_clip.mp4" poster="media/thumbs/king_magic_clip.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="King: Magic in motion"></video><figcaption><strong>King: Magic in motion</strong> The King casts a large Magic (Down, Down-Forward, Forward, then Strong). <span class="dur">1.8 s</span></figcaption></figure><figure class="shot clip" data-cat="clips"><video src="media/clips/knight_magic_clip.mp4" poster="media/thumbs/knight_magic_clip.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Knight: Magic in motion"></video><figcaption><strong>Knight: Magic in motion</strong> The Knight casts a large Magic (Down, Down-Forward, Forward, then Strong). <span class="dur">1.8 s</span></figcaption></figure><figure class="shot clip" data-cat="clips"><video src="media/clips/pawn_magic_clip.mp4" poster="media/thumbs/pawn_magic_clip.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Pawn: Magic in motion"></video><figcaption><strong>Pawn: Magic in motion</strong> The Pawn casts a large Magic (Down, Down-Forward, Forward, then Strong). <span class="dur">1.8 s</span></figcaption></figure><figure class="shot" data-cat="menus"><a href="media/shots/menu_title.webp" data-lightbox data-caption="Title screen: Start a game, continue, play online or open the training room."><img src="media/thumbs/menu_title.webp" srcset="media/thumbs/menu_title.webp 480w, media/shots/menu_title.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Title screen: Start a game, continue, play online or open the training room." loading="lazy" decoding="async"></a><figcaption><strong>Title screen</strong> Start a game, continue, play online or open the training room.</figcaption></figure><figure class="shot" data-cat="menus"><a href="media/shots/menu_versus.webp" data-lightbox data-caption="Versus AI: Choose a side and a difficulty."><img src="media/thumbs/menu_versus.webp" srcset="media/thumbs/menu_versus.webp 480w, media/shots/menu_versus.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Versus AI: Choose a side and a difficulty." loading="lazy" decoding="async"></a><figcaption><strong>Versus AI</strong> Choose a side and a difficulty.</figcaption></figure><figure class="shot" data-cat="menus"><a href="media/shots/training_room.webp" data-lightbox data-caption="The training room: Practise against a dummy with every move on tap."><img src="media/thumbs/training_room.webp" srcset="media/thumbs/training_room.webp 480w, media/shots/training_room.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="The training room: Practise against a dummy with every move on tap." loading="lazy" decoding="async"></a><figcaption><strong>The training room</strong> Practise against a dummy with every move on tap.</figcaption></figure><figure class="shot" data-cat="menus"><a href="media/shots/online_menu.webp" data-lightbox data-caption="Play Online: Make a room and share its code, or join a friend&#x27;s."><img src="media/thumbs/online_menu.webp" srcset="media/thumbs/online_menu.webp 480w, media/shots/online_menu.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Play Online: Make a room and share its code, or join a friend&#x27;s." loading="lazy" decoding="async"></a><figcaption><strong>Play Online</strong> Make a room and share its code, or join a friend&#x27;s.</figcaption></figure><figure class="shot" data-cat="menus"><a href="media/shots/online_make_room.webp" data-lightbox data-caption="Make room: Set the clock and side, then make a room."><img src="media/thumbs/online_make_room.webp" srcset="media/thumbs/online_make_room.webp 480w, media/shots/online_make_room.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Make room: Set the clock and side, then make a room." loading="lazy" decoding="async"></a><figcaption><strong>Make room</strong> Set the clock and side, then make a room.</figcaption></figure><figure class="shot" data-cat="menus"><a href="media/shots/menu_settings.webp" data-lightbox data-caption="Settings: Audio, display, and the Duels on/off option."><img src="media/thumbs/menu_settings.webp" srcset="media/thumbs/menu_settings.webp 480w, media/shots/menu_settings.webp 1600w" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" width="1600" height="900" alt="Settings: Audio, display, and the Duels on/off option." loading="lazy" decoding="async"></a><figcaption><strong>Settings</strong> Audio, display, and the Duels on/off option.</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="section checker" id="download" aria-labelledby="download-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Free to play</p>
+      <h2 id="download-title">Play now, or take it with you</h2>
+      <p class="lead">The browser version needs nothing installed. The desktop versions add the full-strength chess engine for Versus AI.</p>
+    </div>
+    <div class="platforms">
+      <div class="platform featured">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <h3>In your browser</h3>
+        <p>Open the page and play. Needs a browser with WebGL 2, such as a current Chrome. Your games are saved in the browser.</p>
+        <a class="btn" href="https://gambit.port0.org">Play in the browser</a>
+      </div>
+      <div class="platform">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
+        <h3>Windows</h3>
+        <p>A zip of about 212 MB. Unzip it and start GambitFighters.exe. Keep the folder together: the chess engine sits beside the game.</p>
+        <a class="btn" href="https://gambit.port0.org/download/">Download for Windows</a>
+      </div>
+      <div class="platform">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8a4.6 4.6 0 0 0-3.6-2c-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.2-.8A4.8 4.8 0 0 0 4 9.4c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8 2.1-1.2 2.9-2.4a10 10 0 0 0 1.3-2.7 4.2 4.2 0 0 1-2.3-3.9zM14 5.2A4.3 4.3 0 0 0 15 2a4.4 4.4 0 0 0-2.9 1.5 4.1 4.1 0 0 0-1 3.1A3.6 3.6 0 0 0 14 5.2z"/></svg>
+        <h3>macOS</h3>
+        <p>A zip of about 233 MB. Drag the app to Applications. The first time, macOS asks you to confirm; <a href="guide/faq/#macos">here is how</a>.</p>
+        <a class="btn" href="https://gambit.port0.org/download/">Download for macOS</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="guide-band-title">
+  <div class="wrap">
+    <div>
+      <h2 id="guide-band-title">New to the arena?</h2>
+      <p>The player guide covers the rules, every fighter's moves, controls, AI levels and online play.</p>
+    </div>
+    <a class="btn" href="guide/">Open the player guide</a>
+  </div>
+</section>
+
+</main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <p class="brand-foot"><img src="./assets/icon.svg" width="28" height="28" alt=""> Gambit Fighters</p>
+      <p>Chess where every capture attempt is a Duel.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="https://gambit.port0.org">Play in your browser</a></li>
+      <li><a href="https://gambit.port0.org/download/">Download for Windows and macOS</a></li>
+      <li><a href="./guide/">Player guide</a></li>
+      <li><a href="./guide/fighters/">Move lists</a></li>
+      <li><a href="./guide/faq/">FAQ</a></li>
+    </ul>
+  </div>
+  <p class="fine">Screenshots and clips are captured from the release build. Keys shown are the defaults; you can remap them all in Settings.</p>
+</footer>
+<dialog class="lightbox" aria-label="Screenshot">
+  <form method="dialog"><button class="lightbox-close" aria-label="Close">×</button></form>
+  <img alt="">
+  <p class="lightbox-caption"></p>
+</dialog>
+</body>
+</html>
