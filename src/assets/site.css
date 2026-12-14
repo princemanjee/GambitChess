@@ -169,7 +169,7 @@ main:focus { outline: none; }
 }
 
 /* ---------- buttons: clay pills ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; padding: 0 1.6rem; border-radius: 999px; font: 700 1rem/1.2 var(--body); text-decoration: none;
+.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: .5rem; min-height: 52px; padding: 0 1.6rem; border-radius: 999px; font: 700 1rem/1.2 var(--body); text-decoration: none;
   background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: var(--on-primary); border: 2px solid var(--fill-edge); box-shadow: var(--fill-shadow);
   transition: transform var(--ease), box-shadow var(--ease), background-color var(--ease), color var(--ease); }
 .btn:hover { transform: translateY(-2px); box-shadow: var(--fill-shadow-hover); }
