@@ -1,0 +1,16 @@
+# The training room and its move list.
+wait 60
+screen title
+screen training
+wait 20
+tap Down
+wait 5
+tap Down
+wait 5
+tap Enter
+wait 120
+shot training_room
+tap Tab
+wait 60
+shot training_moves
+quit

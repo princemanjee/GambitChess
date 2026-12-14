@@ -1,0 +1,19 @@
+# Duel HUD with a Combo and the Block meter.
+duel
+down D
+wait 85
+up D
+wait 5
+tap F 2
+wait 20
+tap F 2
+wait 20
+tap F 2
+wait 8
+shot duel_combo
+wait 40
+down J
+wait 30
+shot duel_block
+up J
+quit

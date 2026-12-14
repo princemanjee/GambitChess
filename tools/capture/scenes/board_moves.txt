@@ -1,0 +1,8 @@
+# The board a few moves in, and the Duel that starts on a capture attempt.
+wait 120
+shot board_midgame
+wait 200
+shot board_transition
+duel
+shot duel_pawn_capture
+quit

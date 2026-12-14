@@ -1,0 +1,43 @@
+# One White fighter in a Duel against a Black Pawn (Player 1 on the left, WASD + F G H J). @P@ is the piece name.
+duel
+shot @P@_duel
+# Magic from range: Down, Down-Forward, Forward, then Strong (the large version).
+clip @P@_magic_clip 110
+down S
+wait 3
+down D
+wait 3
+up S
+wait 2
+tap G 2
+up D
+wait 30
+shot @P@_magic
+wait 110
+# Walk in and throw Light, Strong, a powered Strong and an aerial Strong.
+down D
+wait 85
+up D
+wait 5
+tap F 2
+wait 6
+shot @P@_light
+wait 40
+clip @P@_strong_clip 60
+tap G 2
+wait 12
+shot @P@_strong
+wait 50
+down H
+tap G 2
+up H
+wait 12
+shot @P@_power
+wait 55
+tap W 2
+wait 4
+tap G 2
+wait 10
+shot @P@_air
+wait 60
+quit

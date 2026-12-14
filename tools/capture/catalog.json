@@ -1,0 +1,352 @@
+{
+ "board_start": {
+  "category": "board",
+  "title": "The board",
+  "caption": "The opening position, with every piece ready to fight for its square."
+ },
+ "board_midgame": {
+  "category": "board",
+  "title": "A game under way",
+  "caption": "A few moves in, the courts face off across the board."
+ },
+ "board_transition": {
+  "category": "board",
+  "title": "Into the Duel",
+  "caption": "A capture attempt: the camera drops from the board into the arena."
+ },
+ "duel_pawn_capture": {
+  "category": "duel",
+  "title": "A capture Duel",
+  "caption": "The Attacker and the Defender fight it out in a side-on round."
+ },
+ "duel_combo": {
+  "category": "duel",
+  "title": "Combos",
+  "caption": "Landing hits unanswered builds the Combo counter and the damage bonus."
+ },
+ "duel_block": {
+  "category": "duel",
+  "title": "Block",
+  "caption": "Hold Block to take less damage; the Block meter drains as you hold it."
+ },
+ "pawn_duel": {
+  "category": "fighters",
+  "title": "Pawn in a Duel",
+  "caption": "The Pawn steps into the arena."
+ },
+ "pawn_light": {
+  "category": "moves",
+  "title": "Pawn: Light attack",
+  "caption": "The Pawn's Light attack (Light, F on the keyboard)."
+ },
+ "pawn_strong": {
+  "category": "moves",
+  "title": "Pawn: Strong attack",
+  "caption": "The Pawn's Strong attack (Strong, G on the keyboard)."
+ },
+ "pawn_power": {
+  "category": "moves",
+  "title": "Pawn: powered attack",
+  "caption": "The Pawn's powered Strong attack (Power + Strong, spends a Power bar)."
+ },
+ "pawn_air": {
+  "category": "moves",
+  "title": "Pawn: aerial attack",
+  "caption": "The Pawn's aerial Strong attack (jump, then Strong)."
+ },
+ "pawn_magic": {
+  "category": "magic",
+  "title": "Pawn: Magic",
+  "caption": "The Pawn's large Magic (Down, Down-Forward, Forward, then Strong)."
+ },
+ "pawn_magic_clip": {
+  "category": "clips",
+  "title": "Pawn: Magic in motion",
+  "caption": "The Pawn casts a large Magic (Down, Down-Forward, Forward, then Strong)."
+ },
+ "pawn_strong_clip": {
+  "category": "clips",
+  "title": "Pawn: Strong attack in motion",
+  "caption": "The Pawn's Strong attack, in motion."
+ },
+ "knight_duel": {
+  "category": "fighters",
+  "title": "Knight in a Duel",
+  "caption": "The Knight steps into the arena."
+ },
+ "knight_light": {
+  "category": "moves",
+  "title": "Knight: Light attack",
+  "caption": "The Knight's Light attack (Light, F on the keyboard)."
+ },
+ "knight_strong": {
+  "category": "moves",
+  "title": "Knight: Strong attack",
+  "caption": "The Knight's Strong attack (Strong, G on the keyboard)."
+ },
+ "knight_power": {
+  "category": "moves",
+  "title": "Knight: powered attack",
+  "caption": "The Knight's powered Strong attack (Power + Strong, spends a Power bar)."
+ },
+ "knight_air": {
+  "category": "moves",
+  "title": "Knight: aerial attack",
+  "caption": "The Knight's aerial Strong attack (jump, then Strong)."
+ },
+ "knight_magic": {
+  "category": "magic",
+  "title": "Knight: Magic",
+  "caption": "The Knight's large Magic (Down, Down-Forward, Forward, then Strong)."
+ },
+ "knight_magic_clip": {
+  "category": "clips",
+  "title": "Knight: Magic in motion",
+  "caption": "The Knight casts a large Magic (Down, Down-Forward, Forward, then Strong)."
+ },
+ "knight_strong_clip": {
+  "category": "clips",
+  "title": "Knight: Strong attack in motion",
+  "caption": "The Knight's Strong attack, in motion."
+ },
+ "bishop_duel": {
+  "category": "fighters",
+  "title": "Bishop in a Duel",
+  "caption": "The Bishop steps into the arena."
+ },
+ "bishop_light": {
+  "category": "moves",
+  "title": "Bishop: Light attack",
+  "caption": "The Bishop's Light attack (Light, F on the keyboard)."
+ },
+ "bishop_strong": {
+  "category": "moves",
+  "title": "Bishop: Strong attack",
+  "caption": "The Bishop's Strong attack (Strong, G on the keyboard)."
+ },
+ "bishop_power": {
+  "category": "moves",
+  "title": "Bishop: powered attack",
+  "caption": "The Bishop's powered Strong attack (Power + Strong, spends a Power bar)."
+ },
+ "bishop_air": {
+  "category": "moves",
+  "title": "Bishop: aerial attack",
+  "caption": "The Bishop's aerial Strong attack (jump, then Strong)."
+ },
+ "bishop_magic": {
+  "category": "magic",
+  "title": "Bishop: Magic",
+  "caption": "The Bishop's large Magic (Down, Down-Forward, Forward, then Strong)."
+ },
+ "bishop_magic_clip": {
+  "category": "clips",
+  "title": "Bishop: Magic in motion",
+  "caption": "The Bishop casts a large Magic (Down, Down-Forward, Forward, then Strong)."
+ },
+ "bishop_strong_clip": {
+  "category": "clips",
+  "title": "Bishop: Strong attack in motion",
+  "caption": "The Bishop's Strong attack, in motion."
+ },
+ "rook_duel": {
+  "category": "fighters",
+  "title": "Rook in a Duel",
+  "caption": "The Rook steps into the arena."
+ },
+ "rook_light": {
+  "category": "moves",
+  "title": "Rook: Light attack",
+  "caption": "The Rook's Light attack (Light, F on the keyboard)."
+ },
+ "rook_strong": {
+  "category": "moves",
+  "title": "Rook: Strong attack",
+  "caption": "The Rook's Strong attack (Strong, G on the keyboard)."
+ },
+ "rook_power": {
+  "category": "moves",
+  "title": "Rook: powered attack",
+  "caption": "The Rook's powered Strong attack (Power + Strong, spends a Power bar)."
+ },
+ "rook_air": {
+  "category": "moves",
+  "title": "Rook: aerial attack",
+  "caption": "The Rook's aerial Strong attack (jump, then Strong)."
+ },
+ "rook_magic": {
+  "category": "magic",
+  "title": "Rook: Magic",
+  "caption": "The Rook's large Magic (Down, Down-Forward, Forward, then Strong)."
+ },
+ "rook_magic_clip": {
+  "category": "clips",
+  "title": "Rook: Magic in motion",
+  "caption": "The Rook casts a large Magic (Down, Down-Forward, Forward, then Strong)."
+ },
+ "rook_strong_clip": {
+  "category": "clips",
+  "title": "Rook: Strong attack in motion",
+  "caption": "The Rook's Strong attack, in motion."
+ },
+ "queen_duel": {
+  "category": "fighters",
+  "title": "Queen in a Duel",
+  "caption": "The Queen steps into the arena."
+ },
+ "queen_light": {
+  "category": "moves",
+  "title": "Queen: Light attack",
+  "caption": "The Queen's Light attack (Light, F on the keyboard)."
+ },
+ "queen_strong": {
+  "category": "moves",
+  "title": "Queen: Strong attack",
+  "caption": "The Queen's Strong attack (Strong, G on the keyboard)."
+ },
+ "queen_power": {
+  "category": "moves",
+  "title": "Queen: powered attack",
+  "caption": "The Queen's powered Strong attack (Power + Strong, spends a Power bar)."
+ },
+ "queen_air": {
+  "category": "moves",
+  "title": "Queen: aerial attack",
+  "caption": "The Queen's aerial Strong attack (jump, then Strong)."
+ },
+ "queen_magic": {
+  "category": "magic",
+  "title": "Queen: Magic",
+  "caption": "The Queen's large Magic (Down, Down-Forward, Forward, then Strong)."
+ },
+ "queen_magic_clip": {
+  "category": "clips",
+  "title": "Queen: Magic in motion",
+  "caption": "The Queen casts a large Magic (Down, Down-Forward, Forward, then Strong)."
+ },
+ "queen_strong_clip": {
+  "category": "clips",
+  "title": "Queen: Strong attack in motion",
+  "caption": "The Queen's Strong attack, in motion."
+ },
+ "king_duel": {
+  "category": "fighters",
+  "title": "King in a Duel",
+  "caption": "The King steps into the arena."
+ },
+ "king_light": {
+  "category": "moves",
+  "title": "King: Light attack",
+  "caption": "The King's Light attack (Light, F on the keyboard)."
+ },
+ "king_strong": {
+  "category": "moves",
+  "title": "King: Strong attack",
+  "caption": "The King's Strong attack (Strong, G on the keyboard)."
+ },
+ "king_power": {
+  "category": "moves",
+  "title": "King: powered attack",
+  "caption": "The King's powered Strong attack (Power + Strong, spends a Power bar)."
+ },
+ "king_air": {
+  "category": "moves",
+  "title": "King: aerial attack",
+  "caption": "The King's aerial Strong attack (jump, then Strong)."
+ },
+ "king_magic": {
+  "category": "magic",
+  "title": "King: Magic",
+  "caption": "The King's large Magic (Down, Down-Forward, Forward, then Strong)."
+ },
+ "king_magic_clip": {
+  "category": "clips",
+  "title": "King: Magic in motion",
+  "caption": "The King casts a large Magic (Down, Down-Forward, Forward, then Strong)."
+ },
+ "king_strong_clip": {
+  "category": "clips",
+  "title": "King: Strong attack in motion",
+  "caption": "The King's Strong attack, in motion."
+ },
+ "menu_title": {
+  "category": "menus",
+  "title": "Title screen",
+  "caption": "Start a game, continue, play online or open the training room."
+ },
+ "menu_mode": {
+  "category": "menus",
+  "title": "Mode",
+  "caption": "Pick local two-player or Versus AI."
+ },
+ "menu_versus": {
+  "category": "menus",
+  "title": "Versus AI",
+  "caption": "Choose a side and a difficulty."
+ },
+ "menu_training": {
+  "category": "menus",
+  "title": "Training room",
+  "caption": "Pick a fighter and practise every move."
+ },
+ "menu_rules": {
+  "category": "menus",
+  "title": "Rules",
+  "caption": "The rules, in the game."
+ },
+ "menu_settings": {
+  "category": "menus",
+  "title": "Settings",
+  "caption": "Audio, display, and the Duels on/off option."
+ },
+ "menu_controls": {
+  "category": "menus",
+  "title": "Controls",
+  "caption": "Every key and pad button for both players."
+ },
+ "menu_credits": {
+  "category": "menus",
+  "title": "Credits",
+  "caption": "Credits and licences."
+ },
+ "menu_pause": {
+  "category": "menus",
+  "title": "Pause",
+  "caption": "Pause, resume or leave a game."
+ },
+ "online_menu": {
+  "category": "online",
+  "title": "Play Online",
+  "caption": "Make a room and share its code, or join a friend's."
+ },
+ "online_make_room": {
+  "category": "online",
+  "title": "Make room",
+  "caption": "Set the clock and side, then make a room."
+ },
+ "online_join_room": {
+  "category": "online",
+  "title": "Join room",
+  "caption": "Type the room code a friend gave you."
+ },
+ "promotion": {
+  "category": "board",
+  "title": "Promotion",
+  "caption": "A Pawn reaching the far rank chooses what it becomes."
+ },
+ "result": {
+  "category": "results",
+  "title": "The result",
+  "caption": "Who won and how the game ended."
+ },
+ "training_room": {
+  "category": "training",
+  "title": "The training room",
+  "caption": "Practise against a dummy with every move on tap."
+ },
+ "training_moves": {
+  "category": "training",
+  "title": "Move list",
+  "caption": "Every move of the fighter, with its input."
+ }
+}
