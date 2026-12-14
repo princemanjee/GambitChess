@@ -12,7 +12,7 @@
   --env-3: oklch(0.51 0.092 218 / 0.5);
   --env-4: oklch(0.57 0.13 283 / 0.5);
   --env-5: oklch(0.53 0.13 268 / 0.5);
-  --veil: oklch(0.99 0.005 263 / 0.5);
+  --veil: oklch(0.99 0.005 263 / 0.3);
   --surface-1: oklch(0.99 0.005 263);
   --surface-3: oklch(0.955 0.012 263);
   --text: oklch(0.25 0.05 263);
@@ -26,6 +26,7 @@
   --primary-soft: oklch(0.92 0.038 263);
   --accent: oklch(0.6 0.108 218);
   --on-accent: oklch(0.22 0.06 263);
+  --accent-fill: oklch(0.7 0.1 218);
   --white-side: oklch(0.55 0.16 245);
   --black-side: oklch(0.56 0.19 17);
   --danger-soft: oklch(0.93 0.036 17);
@@ -68,7 +69,7 @@
     --env-3: oklch(0.38 0.069 218 / 0.55);
     --env-4: oklch(0.44 0.13 283 / 0.55);
     --env-5: oklch(0.4 0.13 268 / 0.55);
-    --veil: oklch(0.2 0.02 263 / 0.45);
+    --veil: oklch(0.2 0.02 263 / 0.3);
     --surface-1: oklch(0.2 0.02 263);
     --surface-3: oklch(0.28 0.012 263);
     --text: oklch(0.97 0.01 263);
@@ -81,6 +82,7 @@
     --primary-strong: oklch(0.82 0.09 263);
     --primary-soft: oklch(0.3 0.07 263);
     --accent: oklch(0.78 0.14 218);
+    --accent-fill: oklch(0.78 0.14 218);
     --white-side: oklch(0.72 0.13 245);
     --black-side: oklch(0.68 0.19 17);
     --danger-soft: oklch(0.3 0.05 17);
@@ -258,7 +260,7 @@ main:focus { outline: none; }
 /* ---------- features ---------- */
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
 .features li { padding: 1.3rem 1.4rem 1.3rem 4.4rem; position: relative; border-radius: var(--radius-card); box-shadow: var(--section-shadow); }
-.features li::before { content: attr(data-glyph); position: absolute; left: 1rem; top: 1.2rem; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; font-size: 1.5rem; line-height: 1; color: var(--primary-strong);
+.features li::before { content: attr(data-glyph); position: absolute; left: 1rem; top: 1.2rem; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; font-size: 1.9rem; line-height: 1; color: var(--primary-strong);
   background: var(--well); border-radius: 50%; box-shadow: var(--field-shadow); }
 .features strong { display: block; color: var(--text); font: 800 1.05rem/1.3 var(--display); margin-bottom: .2rem; }
 .features span { color: var(--text-2); font-size: .97rem; }
@@ -284,7 +286,7 @@ main:focus { outline: none; }
 .shot figcaption { padding: .7rem .7rem .55rem; font-size: .9rem; color: var(--text-2); }
 .shot figcaption strong { color: var(--text); display: block; font-size: .97rem; }
 .clip { position: relative; }
-.clip .dur { display: inline-block; margin-left: .3rem; font: 700 .72rem/1 var(--body); color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: .2rem .5rem; vertical-align: .1em; }
+.clip .dur { display: inline-block; margin-left: .3rem; font: 700 .72rem/1 var(--body); color: var(--on-accent); background: var(--accent-fill); border-radius: 999px; padding: .2rem .5rem; vertical-align: .1em; }
 
 /* ---------- download ---------- */
 .platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
@@ -361,12 +363,12 @@ tbody tr:hover { background: oklch(from var(--primary) l c h / .06); }
 
 /* Key caps: small clay keys */
 kbd { display: inline-block; min-width: 1.9em; padding: .12em .5em; margin: .1em 0; font: 700 .85em/1.4 var(--mono); text-align: center; color: var(--text);
-  background: var(--clay-solid); border: 1.5px solid var(--clay-edge); border-radius: .55em; box-shadow: 2px 3px 5px var(--drop), inset 2px 2px 3px var(--hl), inset -2px -2px 3px var(--shade); white-space: nowrap; }
+  background: var(--clay-solid); border: 1.5px solid var(--clay-edge); border-radius: .55em; box-shadow: 1px 2px 2px var(--drop), inset 2px 2px 3px var(--hl), inset -2px -2px 3px var(--shade); white-space: nowrap; }
 .combo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
-.combo .then { color: var(--primary-strong); font-weight: 800; padding: 0 .1rem; }
+.combo .then { color: var(--text); font-weight: 800; padding: 0 .1rem; }
 .combo .plus { color: var(--text-muted); font-size: .8em; padding: 0 .05rem; }
 .combo .step { display: inline-flex; align-items: center; gap: .15rem; padding: .15rem .3rem; border-radius: .8em; background: var(--primary-soft); }
-.combo-words { display: block; font-size: .8rem; color: var(--text-muted); margin-top: .25rem; }
+.combo-words { display: block; font-size: .8rem; color: var(--text-2); margin-top: .25rem; }
 /* Which keys show: Player 1 by default and without JS; the switch sets data-scheme on <html>. */
 .k-p2, .k-pad { display: none; }
 [data-scheme="p2"] .k-p1, [data-scheme="pad"] .k-p1 { display: none; }
