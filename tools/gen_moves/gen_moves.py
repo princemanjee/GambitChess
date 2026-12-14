@@ -183,7 +183,7 @@ def build(game):
                         "type": SLOT_KIND[pre], "input": attack_input(key, powered),
                         "cost": "1 Power bar" if powered else "free",
                         "variant": v,
-                        "what": attack_words(key, powered) + ("" if v == 1 else " Comes out as hit %d when you keep a combo going." % v)})
+                        "what": attack_words(key, powered) + ("" if v == 1 else " Plays as the %s landed hit of this attack in a combo." % ("2nd" if v == 2 else "3rd"))})
         if "magic" in form:
             m = form["magic"]
             assert m["kind"] in MAGIC_WORDS, "describe magic kind " + m["kind"]
@@ -235,7 +235,7 @@ def md(d):
     w("- **Block**: hold **Block** on the ground. Blocked hits do only %d%% damage but wear down your Block meter; when it empties your guard breaks. It refills when you are not blocking. Hold **↓ + Block** to block crouching." % r["block_damage_pct"])
     w("- **Throws**: there are none. Blocking is answered by Magic, Power Moves and pressure.")
     w("- **Chain**: a Light that hits or is blocked can be cancelled straight into another Light, then into a Strong (Light, Light, Strong).")
-    w("- **Combo variants**: each of Light and Strong has %d versions. They come out in turn as you keep landing hits, so the three names per button below are hit 1, 2 and 3 of a combo. Every hit in a combo adds %d%% damage (up to %d%%); the combo resets after %.1f seconds without a hit." % (r["combo_variants"], r["combo_bonus_pct"], r["combo_bonus_cap_pct"], r["combo_reset_seconds"]))
+    w("- **Combo variants**: each of Light and Strong has %d versions. Each time that same attack lands inside one combo, the next version plays, so the three names per button below are its 1st, 2nd and 3rd landed hit (then back to the 1st). Every hit in a combo adds %d%% damage (up to %d%%); the combo resets after %.1f seconds without a hit." % (r["combo_variants"], r["combo_bonus_pct"], r["combo_bonus_cap_pct"], r["combo_reset_seconds"]))
     w("- **Power bar**: you start with %d bar and hold at most %d. Every %d damage dealt or taken fills one bar for both fighters. Powered attacks cost %d bar, the Huge Magic costs %d bar, and a Power Move costs all %d. Holding Power with no bar does nothing." % (r["power_start"], r["power_max"], r["power_per_damage"], r["powered_cost"], r["huge_magic_cost"], r["power_move_cost"]))
     w("- **Powered attack**: hold **Power** while pressing Light or Strong (1 bar). Same button, harder hit, new move name.")
     w("- **Magic**: roll the stick or keys **↓ ↘ →** (down, down and toward the opponent together, toward; the last → is optional) in under %.2f seconds, then press **Light** (Small), **Strong** (Large) or **Power + Light** (Huge, 1 bar). Only one Magic can be on screen from you at a time." % r["magic_window_seconds"])
@@ -263,12 +263,12 @@ def md(d):
     w("")
     w("In a Duel, `Esc` or `P` (Start on a pad) pauses. `Q` and Back are reserved by the game, so avoid them if you remap the fight keys.\n")
     w("## Fighters\n")
-    w("Each Light and Strong has three versions, used in turn as a combo builds: hit 1 → hit 2 → hit 3 (then back to hit 1).\n")
+    w("Each attack has three versions. Each time the same attack lands within a combo, the next version plays: first landed hit → second → third (then round again).\n")
     for p in d["pieces"]:
         w("### %s: %s\n" % (p["name"], p["title"]))
         w(p["summary"] + "\n")
         w("**Attacks**\n")
-        w("| Attack | Keys | Hit 1 → Hit 2 → Hit 3 |")
+        w("| Attack | Keys | 1st → 2nd → 3rd landed hit |")
         w("|---|---|---|")
         for g, prefix in (("normal", ""), ("powered", "Powered ")):
             for typ in ("Light", "Strong", "Air Light", "Air Strong"):

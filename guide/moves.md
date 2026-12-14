@@ -30,7 +30,7 @@ Directions in the combos below are written for a fighter facing right: **→ is 
 - **Block**: hold **Block** on the ground. Blocked hits do only 20% damage but wear down your Block meter; when it empties your guard breaks. It refills when you are not blocking. Hold **↓ + Block** to block crouching.
 - **Throws**: there are none. Blocking is answered by Magic, Power Moves and pressure.
 - **Chain**: a Light that hits or is blocked can be cancelled straight into another Light, then into a Strong (Light, Light, Strong).
-- **Combo variants**: each of Light and Strong has 3 versions. They come out in turn as you keep landing hits, so the three names per button below are hit 1, 2 and 3 of a combo. Every hit in a combo adds 10% damage (up to 50%); the combo resets after 1.0 seconds without a hit.
+- **Combo variants**: each of Light and Strong has 3 versions. Each time that same attack lands inside one combo, the next version plays, so the three names per button below are its 1st, 2nd and 3rd landed hit (then back to the 1st). Every hit in a combo adds 10% damage (up to 50%); the combo resets after 1.0 seconds without a hit.
 - **Power bar**: you start with 1 bar and hold at most 3. Every 250 damage dealt or taken fills one bar for both fighters. Powered attacks cost 1 bar, the Huge Magic costs 1 bar, and a Power Move costs all 3. Holding Power with no bar does nothing.
 - **Powered attack**: hold **Power** while pressing Light or Strong (1 bar). Same button, harder hit, new move name.
 - **Magic**: roll the stick or keys **↓ ↘ →** (down, down and toward the opponent together, toward; the last → is optional) in under 0.33 seconds, then press **Light** (Small), **Strong** (Large) or **Power + Light** (Huge, 1 bar). Only one Magic can be on screen from you at a time.
@@ -60,7 +60,7 @@ In a Duel, `Esc` or `P` (Start on a pad) pauses. `Q` and Back are reserved by th
 
 ## Fighters
 
-Each Light and Strong has three versions, used in turn as a combo builds: hit 1 → hit 2 → hit 3 (then back to hit 1).
+Each attack has three versions. Each time the same attack lands within a combo, the next version plays: first landed hit → second → third (then round again).
 
 ### Pawn: Spear-bearer
 
@@ -68,7 +68,7 @@ Quick and light on their feet. The spear gives good reach.
 
 **Attacks**
 
-| Attack | Keys | Hit 1 → Hit 2 → Hit 3 |
+| Attack | Keys | 1st → 2nd → 3rd landed hit |
 |---|---|---|
 | Light | Light | Quick Jab → Shaft Sweep → Rising Thrust |
 | Strong | Strong | Lunging Pierce → Overhead Slam → Spear-Brace Kick |
@@ -99,7 +99,7 @@ Heavy and armoured: takes 10% less damage.
 
 **Attacks**
 
-| Attack | Keys | Hit 1 → Hit 2 → Hit 3 |
+| Attack | Keys | 1st → 2nd → 3rd landed hit |
 |---|---|---|
 | Light | Light | Diagonal Cut → Crossing Cut → Under-Guard Thrust |
 | Strong | Strong | Crown Cleaver → Flanking Sweep → Lunging Impale |
@@ -130,7 +130,7 @@ Quick. Strikes with a crosier and calls down lightning.
 
 **Attacks**
 
-| Attack | Keys | Hit 1 → Hit 2 → Hit 3 |
+| Attack | Keys | 1st → 2nd → 3rd landed hit |
 |---|---|---|
 | Light | Light | Crook Rap → Rising Crook → Palm Strike |
 | Strong | Strong | Crosier Push → Thunder Slam → Storm Kick |
@@ -161,7 +161,7 @@ On the board the Rook is a castle; in a Duel it becomes a huge stone golem. Slow
 
 **Attacks**
 
-| Attack | Keys | Hit 1 → Hit 2 → Hit 3 |
+| Attack | Keys | 1st → 2nd → 3rd landed hit |
 |---|---|---|
 | Light | Light | Stone Jab → Rubble Hook → Crag Uppercut |
 | Strong | Strong | Boulder Haymaker → Hammer Fall → Quake Stomp |
@@ -192,7 +192,7 @@ Quick, with sabre work and a tiara beam.
 
 **Attacks**
 
-| Attack | Keys | Hit 1 → Hit 2 → Hit 3 |
+| Attack | Keys | 1st → 2nd → 3rd landed hit |
 |---|---|---|
 | Light | Light | Sabre Flick → Rising Riposte → Fleche Thrust |
 | Strong | Strong | Royal Cleave → Court Sweep → Sovereign Kick |
@@ -223,7 +223,7 @@ Heavy, with the longest reach and hardest ordinary hits.
 
 **Attacks**
 
-| Attack | Keys | Hit 1 → Hit 2 → Hit 3 |
+| Attack | Keys | 1st → 2nd → 3rd landed hit |
 |---|---|---|
 | Light | Light | Sceptre Rap → Royal Backhand → Orb Jab |
 | Strong | Strong | Crown Breaker → Throne Sweep → Sovereign Uppercut |
