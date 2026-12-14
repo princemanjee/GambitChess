@@ -119,6 +119,8 @@ def tokenize(inp):
 
 
 def kbd(label, cls=""):
+    if label in ("↑", "↓", "←", "→", "↘"):
+        cls = (cls + " arrow").strip()
     c = f' class="{cls}"' if cls else ""
     return f"<kbd{c}>{esc(label)}</kbd>"
 
@@ -172,7 +174,7 @@ def fighter_html(p):
     h = [f'<section class="fighter" id="{pid}" aria-labelledby="{pid}-name">']
     h.append('<header class="fighter-head">')
     if duel:
-        h.append(picture(duel, sizes="(min-width: 900px) 420px, 100vw", cls="fighter-portrait"))
+        h.append(f'<span class="zoom zoom-{pid}">' + picture(duel, sizes="(min-width: 900px) 800px, 100vw") + "</span>")
     h.append(f'<div><p class="eyebrow"><span aria-hidden="true">{PIECE_GLYPH[pid]}</span> {esc(p["title"])}</p>'
              f'<h2 id="{pid}-name">{esc(p["name"])}</h2><p>{esc(p["summary"])}</p>'
              f'<ul class="traits">' + "".join(f"<li>{esc(t)}</li>" for t in traits) + "</ul>"
@@ -195,8 +197,8 @@ def fighter_html(p):
         for t, first in types:
             names = [m["name"] for m in sorted((m for m in rows[group] if m["type"] == t), key=lambda m: m["variant"])]
             label = ("Powered " + t) if group == "powered" else t
-            h.append(f'<tr><th scope="row">{esc(label)}</th><td>{combo_html(first["input"])}</td>'
-                     f'<td class="variants">' + '<span aria-hidden="true"> → </span>'.join(
+            h.append(f'<tr><th scope="row">{esc(label)}</th><td data-label="Keys">{combo_html(first["input"])}</td>'
+                     f'<td class="variants" data-label="1st → 2nd → 3rd landed hit">' + '<span aria-hidden="true"> → </span>'.join(
                          f"<span>{esc(n)}</span>" for n in names) + "</td></tr>")
         h.append("</tbody></table></div>")
 
@@ -206,8 +208,8 @@ def fighter_html(p):
         h.append('<div class="table-wrap"><table class="moves special"><thead><tr><th scope="col">Move</th>'
                  '<th scope="col">Keys</th><th scope="col">Cost</th><th scope="col">What it does</th></tr></thead><tbody>')
         for m in rows[group]:
-            h.append(f'<tr><th scope="row">{esc(m["name"])}</th><td>{combo_html(m["input"])}</td>'
-                     f'<td class="cost">{esc(m["cost"])}</td><td>{esc(m["what"])}</td></tr>')
+            h.append(f'<tr><th scope="row">{esc(m["name"])}</th><td data-label="Keys">{combo_html(m["input"])}</td>'
+                     f'<td class="cost" data-label="Cost">{esc(m["cost"])}</td><td data-label="What it does">{esc(m["what"])}</td></tr>')
         h.append("</tbody></table></div>")
 
     clips = [MEDIA_BY_ID[c] for c in (f"{pid}_magic_clip", f"{pid}_strong_clip") if c in MEDIA_BY_ID]
@@ -238,7 +240,7 @@ def roster_html():
         m = MEDIA_BY_ID.get(f'{p["id"]}_duel')
         pm = next(x for x in p["moves"] if x["group"] == "power_move")
         mg = next(x for x in p["moves"] if x["id"] == "M-large")
-        img = picture(m, sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw") if m else ""
+        img = ('<span class="card-img">' + picture(m, sizes="(min-width: 700px) 50vw, 100vw") + "</span>") if m else ""
         cards.append(
             f'<li class="card piece-{p["id"]}"><a href="guide/fighters/#{p["id"]}">{img}'
             f'<span class="card-body"><span class="eyebrow"><span aria-hidden="true">{PIECE_GLYPH[p["id"]]}</span> '
@@ -332,10 +334,7 @@ def inline(s):
     out, i = [], 0
     for m in re.finditer(r"`([^`]+)`|\[\[([^\]]+)\]\]", s):
         out.append(_inline_text(s[i:m.start()]))
-        if m.group(1) is not None:
-            out.append(f"<kbd>{esc(m.group(1))}</kbd>")
-        else:
-            out.append(f"<kbd>{esc(m.group(2))}</kbd>")
+        out.append(kbd(m.group(1) if m.group(1) is not None else m.group(2)))
         i = m.end()
     out.append(_inline_text(s[i:]))
     return "".join(out)
@@ -546,6 +545,18 @@ def read_page(path):
 CURRENT = ' aria-current="page"'
 
 
+def _asset_version():
+    import hashlib
+    h = hashlib.sha1()
+    for n in sorted(os.listdir(os.path.join(SRC, "assets"))):
+        with open(os.path.join(SRC, "assets", n), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:8]
+
+
+ASSET_V = _asset_version()
+
+
 def render(rel_src, url):
     """url: the page's path from the site root, e.g. 'guide/rules/' or '' for home."""
     global PREFIX
@@ -593,6 +604,7 @@ def render(rel_src, url):
         "nav_home": ' aria-current="page"' if url == "" else "",
         "nav_guide": ' aria-current="page"' if is_guide else "",
         "base_tag": "",
+        "v": ASSET_V,
     }
     if url == "404.html":
         vals["root"] = SITE_BASE

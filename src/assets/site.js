@@ -58,6 +58,15 @@
     document.querySelectorAll("video[data-autoplay], .clip video").forEach(function (v) { io.observe(v); });
   }
 
+  // A link to a FAQ answer opens it
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === "DETAILS") el.open = true;
+  }
+  openTarget();
+  window.addEventListener("hashchange", openTarget);
+
   // Lightbox for screenshots
   var box = document.querySelector(".lightbox");
   if (box && typeof box.showModal === "function") {
